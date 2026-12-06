@@ -75,3 +75,10 @@ tasks:
       - >-
         openapi-generator generate -i swagger.json -g go -o swagger --skip-validate-spec --package-name swagger --additional-properties=isGoSubmodule=true,enumClassPrefix=true --git-user-id alexhokl --git-repo-id strava-cli
       - go mod tidy
+
+  install-skill:
+    desc: Install the skill to the local system
+    cmds:
+      - mkdir -p ~/.agents/skills ~/.claude/skills
+      - ln -snf "{{.TASKFILE_DIR}}/skills/strava-cli" ~/.agents/skills/strava-cli
+      - ln -snf "{{.TASKFILE_DIR}}/skills/strava-cli" ~/.claude/skills/strava-cli

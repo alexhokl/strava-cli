@@ -32,6 +32,14 @@ strava-cli list segment
 strava-cli list segment-effort --id 631238
 ```
 
+### Edit an activity
+
+Opens an editor for the name, description and private note of an activity.
+
+```sh
+strava-cli edit activity --id 1234567890
+```
+
 ### Bash completion
 
 To Mac
@@ -57,6 +65,12 @@ git checkout master
 rm -rf ../strava-cli/swagger
 mv generated/go ../strava-cli/swagger
 ```
+
+## Agent skill
+
+[`skills/strava-cli/`](skills/strava-cli) is an Agent Skill that teaches a
+coding agent to drive the `strava-cli` CLI. Install it into
+`~/.agents/skills` and `~/.claude/skills` with `task install-skill`.
 
 ## Links
 

@@ -25,6 +25,12 @@ go build
 go install
 ```
 
+## Agent Skill
+
+`skills/strava-cli/SKILL.md` describes the CLI for AI coding agents; update it
+when a command, flag or output changes. `task install-skill` symlinks it into
+`~/.agents/skills` and `~/.claude/skills`.
+
 ## Test Commands
 
 ```bash
@@ -95,6 +101,7 @@ strava-cli/
 │   ├── edit.go          # Parent command for edit subcommands
 │   └── update.go        # Parent command for update subcommands
 ├── ui/                  # Terminal UI (Bubble Tea models)
+├── skills/strava-cli/   # Agent Skill describing the CLI
 ├── swagger/             # Auto-generated API client (DO NOT EDIT)
 ├── Taskfile.yml         # Task runner configuration
 └── swagger.json         # Strava API specification
