@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"sync"
 
 	"golang.org/x/oauth2"
 
@@ -83,4 +84,41 @@ func updateActivityWithPrivateNote(
 		return fmt.Errorf("failed to update activity: %s: %s", resp.Status, string(body))
 	}
 	return nil
+}
+
+// privateNoteConcurrency is the number of activities fetched at once when
+// collecting private notes; each activity costs one API request either way.
+const privateNoteConcurrency = 5
+
+// fetchPrivateNotes returns the private note of each of ids, in the same
+// order. The list endpoint does not return private_note, so each activity is
+// fetched with GET /activities/{id}.
+func fetchPrivateNotes(client *swagger.APIClient, auth context.Context, ids []int64) ([]string, error) {
+	notes := make([]string, len(ids))
+	errs := make([]error, len(ids))
+	sem := make(chan struct{}, privateNoteConcurrency)
+	var wg sync.WaitGroup
+	for i, id := range ids {
+		wg.Add(1)
+		go func(i int, id int64) {
+			defer wg.Done()
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			_, resp, err := client.ActivitiesAPI.GetActivityById(auth, id).
+				IncludeAllEfforts(false).
+				Execute()
+			if err != nil {
+				errs[i] = fmt.Errorf("failed to fetch private note of activity %d: %v", id, err)
+				return
+			}
+			notes[i], errs[i] = readPrivateNote(resp)
+		}(i, id)
+	}
+	wg.Wait()
+	for _, err := range errs {
+		if err != nil {
+			return nil, err
+		}
+	}
+	return notes, nil
 }

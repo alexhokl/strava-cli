@@ -80,3 +80,42 @@ func TestUpdateActivityWithPrivateNoteError(t *testing.T) {
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "401")
 }
+
+func TestFetchPrivateNotes(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		id := strings.TrimPrefix(r.URL.Path, "/activities/")
+		if id == "3" {
+			_, _ = w.Write([]byte(`{"id":3}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"id":` + id + `,"private_note":"note ` + id + `"}`))
+	}))
+	defer server.Close()
+
+	config := swagger.NewConfiguration()
+	config.Servers = swagger.ServerConfigurations{{URL: server.URL}}
+	client := swagger.NewAPIClient(config)
+
+	notes, err := fetchPrivateNotes(client, context.Background(), []int64{1, 2, 3, 4, 5, 6, 7})
+	require.NoError(t, err)
+	assert.Equal(t, []string{"note 1", "note 2", "", "note 4", "note 5", "note 6", "note 7"}, notes)
+}
+
+func TestFetchPrivateNotesError(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusTooManyRequests)
+		_, _ = w.Write([]byte(`{"message":"Rate Limit Exceeded"}`))
+	}))
+	defer server.Close()
+
+	config := swagger.NewConfiguration()
+	config.Servers = swagger.ServerConfigurations{{URL: server.URL}}
+	client := swagger.NewAPIClient(config)
+
+	_, err := fetchPrivateNotes(client, context.Background(), []int64{9})
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "activity 9")
+	assert.Contains(t, err.Error(), "429")
+}

@@ -20,9 +20,11 @@ strava-cli edit activity --id <activity ID>
 strava-cli login
 ```
 
-- `list activity`: most recent first, `--limit` defaults to 10 (paged 200 at
-  a time, so large limits work). Table columns: ID, Date (local time),
-  Activity, Photos.
+- `list activity`: most recent first, `--limit` defaults to 10. Table
+  columns: ID, Date (local time), Activity, Photos, Private note; JSON adds
+  `private_note` to each activity. Each activity costs one extra API request
+  to fetch its note, and Strava allows about 100 read requests per 15
+  minutes, so keep `--limit` small (a limit near 100 returns HTTP 429).
 - `list segment`: ID, Country, Name, Distance (km), Elevation (m), Average
   gradient (%).
 - `list segment-effort`: the athlete's efforts on one segment, quickest
@@ -50,8 +52,8 @@ them itself; ask the user to run them by typing `! <command>` in the prompt.
   three fields; an emptied field clears that value on Strava.
 - `login` opens a browser for Strava OAuth consent and saves the token.
 
-The private note is visible only to the athlete. No command except
-`edit activity` shows it.
+The private note is visible only to the athlete; `list activity` shows it,
+and `edit activity` changes it.
 
 ## Errors
 

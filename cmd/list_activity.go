@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/alexhokl/helper/authhelper"
 	"github.com/alexhokl/helper/jsonhelper"
@@ -50,8 +51,26 @@ func runListActivities(_ *cobra.Command, _ []string) error {
 		return err
 	}
 
+	ids := make([]int64, len(activities))
+	for i, e := range activities {
+		ids[i] = e.GetId()
+	}
+	privateNotes, err := fetchPrivateNotes(client, auth, ids)
+	if err != nil {
+		return err
+	}
+
 	if listOpts.format == "json" {
-		json, err := jsonhelper.GetJSONString(activities)
+		items := make([]map[string]interface{}, len(activities))
+		for i, e := range activities {
+			item, err := e.ToMap()
+			if err != nil {
+				return fmt.Errorf("failed to convert activity %d: %v", e.GetId(), err)
+			}
+			item[privateNoteField] = privateNotes[i]
+			items[i] = item
+		}
+		json, err := jsonhelper.GetJSONString(items)
 		if err != nil {
 			return err
 		}
@@ -60,12 +79,13 @@ func runListActivities(_ *cobra.Command, _ []string) error {
 	}
 
 	var data [][]string
-	for _, e := range activities {
+	for i, e := range activities {
 		arr := []string{
 			fmt.Sprintf("%d", e.GetId()),
 			e.GetStartDate().Local().String(),
 			e.GetName(),
 			fmt.Sprintf("%d", e.GetTotalPhotoCount()),
+			strings.Join(strings.Fields(privateNotes[i]), " "),
 		}
 		data = append(data, arr)
 	}
@@ -73,7 +93,7 @@ func runListActivities(_ *cobra.Command, _ []string) error {
 	table := tablewriter.NewTable(os.Stdout,
 		tablewriter.WithRendition(tw.Rendition{Borders: tw.BorderNone}),
 	)
-	table.Header("ID", "Date", "Activity", "Photos")
+	table.Header("ID", "Date", "Activity", "Photos", "Private note")
 	if err := table.Bulk(data); err != nil {
 		return fmt.Errorf("failed to add table data: %w", err)
 	}

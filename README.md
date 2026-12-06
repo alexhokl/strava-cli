@@ -17,8 +17,13 @@ strava-cli profile
 ### List activities
 
 ```sh
-strava-cli list activity
+strava-cli list activity --limit 10
 ```
+
+The private note of each activity is shown as well. Strava's list endpoint
+does not return it, so each activity costs one more API request; with the
+default rate limit (about 100 read requests per 15 minutes), keep `--limit`
+well below 100.
 
 ### List starred segments
 
