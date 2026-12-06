@@ -56,7 +56,7 @@ tasks:
     cmd: $APP_NAME completion bash | sudo tee /etc/bash_completion.d/$APP_NAME
 
   pull-swagger:
-    desc: Pull Jira API swagger definitions (Platform and Software)
+    desc: Pull Strava API swagger definitions
     preconditions:
       - sh: command -v curl
         msg: "curl is required but not installed"
@@ -73,5 +73,5 @@ tasks:
     cmds:
       - rm -rf swagger
       - >-
-        openapi-generator generate -i swagger.json -g go -o swagger --package-name swagger --additional-properties=isGoSubmodule=true,enumClassPrefix=true --git-user-id alexhokl --git-repo-id strava-cli
+        openapi-generator generate -i swagger.json -g go -o swagger --skip-validate-spec --package-name swagger --additional-properties=isGoSubmodule=true,enumClassPrefix=true --git-user-id alexhokl --git-repo-id strava-cli
       - go mod tidy

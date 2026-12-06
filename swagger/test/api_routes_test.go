@@ -28,10 +28,9 @@ func Test_swagger_RoutesAPIService(t *testing.T) {
 
 		var id int64
 
-		resp, httpRes, err := apiClient.RoutesAPI.GetRouteAsGPX(context.Background(), id).Execute()
+		httpRes, err := apiClient.RoutesAPI.GetRouteAsGPX(context.Background(), id).Execute()
 
 		require.Nil(t, err)
-		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -42,10 +41,9 @@ func Test_swagger_RoutesAPIService(t *testing.T) {
 
 		var id int64
 
-		resp, httpRes, err := apiClient.RoutesAPI.GetRouteAsTCX(context.Background(), id).Execute()
+		httpRes, err := apiClient.RoutesAPI.GetRouteAsTCX(context.Background(), id).Execute()
 
 		require.Nil(t, err)
-		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})

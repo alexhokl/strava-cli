@@ -17,7 +17,6 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
-	"os"
 )
 
 
@@ -30,7 +29,7 @@ type ApiGetRouteAsGPXRequest struct {
 	id int64
 }
 
-func (r ApiGetRouteAsGPXRequest) Execute() (*os.File, *http.Response, error) {
+func (r ApiGetRouteAsGPXRequest) Execute() (*http.Response, error) {
 	return r.ApiService.GetRouteAsGPXExecute(r)
 }
 
@@ -52,18 +51,16 @@ func (a *RoutesAPIService) GetRouteAsGPX(ctx context.Context, id int64) ApiGetRo
 }
 
 // Execute executes the request
-//  @return *os.File
-func (a *RoutesAPIService) GetRouteAsGPXExecute(r ApiGetRouteAsGPXRequest) (*os.File, *http.Response, error) {
+func (a *RoutesAPIService) GetRouteAsGPXExecute(r ApiGetRouteAsGPXRequest) (*http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *os.File
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RoutesAPIService.GetRouteAsGPX")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/routes/{id}/export_gpx"
@@ -83,7 +80,7 @@ func (a *RoutesAPIService) GetRouteAsGPXExecute(r ApiGetRouteAsGPXRequest) (*os.
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/gpx+xml"}
+	localVarHTTPHeaderAccepts := []string{"application/json"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -92,19 +89,19 @@ func (a *RoutesAPIService) GetRouteAsGPXExecute(r ApiGetRouteAsGPXRequest) (*os.
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return localVarReturnValue, nil, err
+		return nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -116,23 +113,14 @@ func (a *RoutesAPIService) GetRouteAsGPXExecute(r ApiGetRouteAsGPXRequest) (*os.
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarHTTPResponse, newErr
 	}
 
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
+	return localVarHTTPResponse, nil
 }
 
 type ApiGetRouteAsTCXRequest struct {
@@ -141,7 +129,7 @@ type ApiGetRouteAsTCXRequest struct {
 	id int64
 }
 
-func (r ApiGetRouteAsTCXRequest) Execute() (*os.File, *http.Response, error) {
+func (r ApiGetRouteAsTCXRequest) Execute() (*http.Response, error) {
 	return r.ApiService.GetRouteAsTCXExecute(r)
 }
 
@@ -163,18 +151,16 @@ func (a *RoutesAPIService) GetRouteAsTCX(ctx context.Context, id int64) ApiGetRo
 }
 
 // Execute executes the request
-//  @return *os.File
-func (a *RoutesAPIService) GetRouteAsTCXExecute(r ApiGetRouteAsTCXRequest) (*os.File, *http.Response, error) {
+func (a *RoutesAPIService) GetRouteAsTCXExecute(r ApiGetRouteAsTCXRequest) (*http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *os.File
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RoutesAPIService.GetRouteAsTCX")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/routes/{id}/export_tcx"
@@ -194,7 +180,7 @@ func (a *RoutesAPIService) GetRouteAsTCXExecute(r ApiGetRouteAsTCXRequest) (*os.
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/tcx+xml"}
+	localVarHTTPHeaderAccepts := []string{"application/json"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -203,19 +189,19 @@ func (a *RoutesAPIService) GetRouteAsTCXExecute(r ApiGetRouteAsTCXRequest) (*os.
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return localVarReturnValue, nil, err
+		return nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -227,23 +213,14 @@ func (a *RoutesAPIService) GetRouteAsTCXExecute(r ApiGetRouteAsTCXRequest) (*os.
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarHTTPResponse, newErr
 	}
 
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
+	return localVarHTTPResponse, nil
 }
 
 type ApiGetRouteByIdRequest struct {

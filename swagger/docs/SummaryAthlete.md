@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **int64** | The unique identifier of the athlete | [optional] 
+**IdStr** | Pointer to **string** | The unique identifier of the upload in string format | [optional] 
 **ResourceState** | Pointer to **int32** | Resource state, indicates level of detail. Possible values: 1 -&gt; \&quot;meta\&quot;, 2 -&gt; \&quot;summary\&quot;, 3 -&gt; \&quot;detail\&quot; | [optional] 
 **Firstname** | Pointer to **string** | The athlete&#39;s first name. | [optional] 
 **Lastname** | Pointer to **string** | The athlete&#39;s last name. | [optional] 
@@ -62,6 +63,31 @@ SetId sets Id field to given value.
 `func (o *SummaryAthlete) HasId() bool`
 
 HasId returns a boolean if a field has been set.
+
+### GetIdStr
+
+`func (o *SummaryAthlete) GetIdStr() string`
+
+GetIdStr returns the IdStr field if non-nil, zero value otherwise.
+
+### GetIdStrOk
+
+`func (o *SummaryAthlete) GetIdStrOk() (*string, bool)`
+
+GetIdStrOk returns a tuple with the IdStr field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIdStr
+
+`func (o *SummaryAthlete) SetIdStr(v string)`
+
+SetIdStr sets IdStr field to given value.
+
+### HasIdStr
+
+`func (o *SummaryAthlete) HasIdStr() bool`
+
+HasIdStr returns a boolean if a field has been set.
 
 ### GetResourceState
 

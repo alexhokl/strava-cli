@@ -23,8 +23,6 @@ docs/AltitudeStream.md
 docs/AthletesAPI.md
 docs/BaseStream.md
 docs/CadenceStream.md
-docs/ClubActivity.md
-docs/ClubAthlete.md
 docs/ClubsAPI.md
 docs/Comment.md
 docs/DetailedActivity.md
@@ -88,8 +86,6 @@ model_activity_zone.go
 model_altitude_stream.go
 model_base_stream.go
 model_cadence_stream.go
-model_club_activity.go
-model_club_athlete.go
 model_comment.go
 model_detailed_activity.go
 model_detailed_athlete.go

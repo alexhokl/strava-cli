@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## CreateUpload
 
-> Upload CreateUpload(ctx).File(file).Name(name).Description(description).Trainer(trainer).Commute(commute).DataType(dataType).ExternalId(externalId).Execute()
+> Upload CreateUpload(ctx).File(file).Name(name).Description(description).Trainer(trainer).Commute(commute).Visibility(visibility).Tags(tags).DataType(dataType).ExternalId(externalId).Execute()
 
 Upload Activity
 
@@ -35,12 +35,14 @@ func main() {
 	description := "description_example" // string | The desired description of the resulting activity. (optional)
 	trainer := "trainer_example" // string | Whether the resulting activity should be marked as having been performed on a trainer. (optional)
 	commute := "commute_example" // string | Whether the resulting activity should be tagged as a commute. (optional)
+	visibility := "visibility_example" // string | Set the activity's visibility to a more restrictive visibility setting (Followers Only or Only Me) by passing followers_only or only_me (optional)
+	tags := "tags_example" // string | Activity tags to set on the resulting activity, sent as form fields keyed by tag name with a boolean value, e.g. `tags[WithPet]=true` (true adds, false removes). Supported tags: WithPet, Recovery, Competition, ForACause, Commute. Any other tag is rejected. This cannot be combined with the legacy commute param in the same request. (optional)
 	dataType := "dataType_example" // string | The format of the uploaded file. (optional)
 	externalId := "externalId_example" // string | The desired external identifier of the resulting activity. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UploadsAPI.CreateUpload(context.Background()).File(file).Name(name).Description(description).Trainer(trainer).Commute(commute).DataType(dataType).ExternalId(externalId).Execute()
+	resp, r, err := apiClient.UploadsAPI.CreateUpload(context.Background()).File(file).Name(name).Description(description).Trainer(trainer).Commute(commute).Visibility(visibility).Tags(tags).DataType(dataType).ExternalId(externalId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `UploadsAPI.CreateUpload``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -66,6 +68,8 @@ Name | Type | Description  | Notes
  **description** | **string** | The desired description of the resulting activity. | 
  **trainer** | **string** | Whether the resulting activity should be marked as having been performed on a trainer. | 
  **commute** | **string** | Whether the resulting activity should be tagged as a commute. | 
+ **visibility** | **string** | Set the activity&#39;s visibility to a more restrictive visibility setting (Followers Only or Only Me) by passing followers_only or only_me | 
+ **tags** | **string** | Activity tags to set on the resulting activity, sent as form fields keyed by tag name with a boolean value, e.g. &#x60;tags[WithPet]&#x3D;true&#x60; (true adds, false removes). Supported tags: WithPet, Recovery, Competition, ForACause, Commute. Any other tag is rejected. This cannot be combined with the legacy commute param in the same request. | 
  **dataType** | **string** | The format of the uploaded file. | 
  **externalId** | **string** | The desired external identifier of the resulting activity. | 
 

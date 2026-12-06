@@ -23,6 +23,8 @@ type UpdatableActivity struct {
 	Commute *bool `json:"commute,omitempty"`
 	// Whether this activity was recorded on a training machine
 	Trainer *bool `json:"trainer,omitempty"`
+	// Activity tags to set, keyed by tag name with a boolean value (true to add, false to remove). Only the tags you include are changed; any tag you omit — and every other tag on the activity — is left unchanged. Any tag outside the supported set is rejected. Commute is set here rather than via the legacy commute param, and the two cannot be combined in the same request.
+	Tags map[string]interface{} `json:"tags,omitempty"`
 	// Whether this activity is muted
 	HideFromHome *bool `json:"hide_from_home,omitempty"`
 	// The description of the activity
@@ -31,6 +33,8 @@ type UpdatableActivity struct {
 	Name *string `json:"name,omitempty"`
 	Type *ActivityType `json:"type,omitempty"`
 	SportType *SportType `json:"sport_type,omitempty"`
+	// The visibility of the activity. Can only be set to a more restrictive visibility setting than currently set on the activity (Followers Only or Only Me) by passing followers_only or only_me
+	Visibility *string `json:"visibility,omitempty"`
 	// Identifier for the gear associated with the activity. ‘none’ clears gear from activity
 	GearId *string `json:"gear_id,omitempty"`
 }
@@ -114,6 +118,38 @@ func (o *UpdatableActivity) HasTrainer() bool {
 // SetTrainer gets a reference to the given bool and assigns it to the Trainer field.
 func (o *UpdatableActivity) SetTrainer(v bool) {
 	o.Trainer = &v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *UpdatableActivity) GetTags() map[string]interface{} {
+	if o == nil || IsNil(o.Tags) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatableActivity) GetTagsOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Tags) {
+		return map[string]interface{}{}, false
+	}
+	return o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *UpdatableActivity) HasTags() bool {
+	if o != nil && !IsNil(o.Tags) {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given map[string]interface{} and assigns it to the Tags field.
+func (o *UpdatableActivity) SetTags(v map[string]interface{}) {
+	o.Tags = v
 }
 
 // GetHideFromHome returns the HideFromHome field value if set, zero value otherwise.
@@ -276,6 +312,38 @@ func (o *UpdatableActivity) SetSportType(v SportType) {
 	o.SportType = &v
 }
 
+// GetVisibility returns the Visibility field value if set, zero value otherwise.
+func (o *UpdatableActivity) GetVisibility() string {
+	if o == nil || IsNil(o.Visibility) {
+		var ret string
+		return ret
+	}
+	return *o.Visibility
+}
+
+// GetVisibilityOk returns a tuple with the Visibility field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatableActivity) GetVisibilityOk() (*string, bool) {
+	if o == nil || IsNil(o.Visibility) {
+		return nil, false
+	}
+	return o.Visibility, true
+}
+
+// HasVisibility returns a boolean if a field has been set.
+func (o *UpdatableActivity) HasVisibility() bool {
+	if o != nil && !IsNil(o.Visibility) {
+		return true
+	}
+
+	return false
+}
+
+// SetVisibility gets a reference to the given string and assigns it to the Visibility field.
+func (o *UpdatableActivity) SetVisibility(v string) {
+	o.Visibility = &v
+}
+
 // GetGearId returns the GearId field value if set, zero value otherwise.
 func (o *UpdatableActivity) GetGearId() string {
 	if o == nil || IsNil(o.GearId) {
@@ -324,6 +392,9 @@ func (o UpdatableActivity) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Trainer) {
 		toSerialize["trainer"] = o.Trainer
 	}
+	if !IsNil(o.Tags) {
+		toSerialize["tags"] = o.Tags
+	}
 	if !IsNil(o.HideFromHome) {
 		toSerialize["hide_from_home"] = o.HideFromHome
 	}
@@ -338,6 +409,9 @@ func (o UpdatableActivity) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.SportType) {
 		toSerialize["sport_type"] = o.SportType
+	}
+	if !IsNil(o.Visibility) {
+		toSerialize["visibility"] = o.Visibility
 	}
 	if !IsNil(o.GearId) {
 		toSerialize["gear_id"] = o.GearId

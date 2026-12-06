@@ -9,9 +9,15 @@
 
 * `BADMINTON` (value: `"Badminton"`)
 
+* `BASKETBALL` (value: `"Basketball"`)
+
 * `CANOEING` (value: `"Canoeing"`)
 
+* `CRICKET` (value: `"Cricket"`)
+
 * `CROSSFIT` (value: `"Crossfit"`)
+
+* `DANCE` (value: `"Dance"`)
 
 * `E_BIKE_RIDE` (value: `"EBikeRide"`)
 
@@ -40,6 +46,10 @@
 * `MOUNTAIN_BIKE_RIDE` (value: `"MountainBikeRide"`)
 
 * `NORDIC_SKI` (value: `"NordicSki"`)
+
+* `PADEL` (value: `"Padel"`)
+
+* `PHYSICAL_THERAPY` (value: `"PhysicalTherapy"`)
 
 * `PICKLEBALL` (value: `"Pickleball"`)
 
@@ -90,6 +100,8 @@
 * `VIRTUAL_ROW` (value: `"VirtualRow"`)
 
 * `VIRTUAL_RUN` (value: `"VirtualRun"`)
+
+* `VOLLEYBALL` (value: `"Volleyball"`)
 
 * `WALK` (value: `"Walk"`)
 

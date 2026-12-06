@@ -63,7 +63,7 @@ func (r ApiExploreSegmentsRequest) Execute() (*ExplorerResponse, *http.Response,
 /*
 ExploreSegments Explore segments
 
-Returns the top 10 segments matching a specified query.
+Returns the top 10 segments matching a specified query. Available only to Extended Access Tier apps with granted permission.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiExploreSegmentsRequest

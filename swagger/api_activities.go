@@ -36,6 +36,8 @@ type ApiCreateActivityRequest struct {
 	distance *float32
 	trainer *int32
 	commute *int32
+	visibility *string
+	tags *string
 }
 
 // The name of the activity.
@@ -89,6 +91,18 @@ func (r ApiCreateActivityRequest) Trainer(trainer int32) ApiCreateActivityReques
 // Set to 1 to mark as commute.
 func (r ApiCreateActivityRequest) Commute(commute int32) ApiCreateActivityRequest {
 	r.commute = &commute
+	return r
+}
+
+// Set the activity&#39;s visibility to a more restrictive visibility setting (Followers Only or Only Me) by passing followers_only or only_me
+func (r ApiCreateActivityRequest) Visibility(visibility string) ApiCreateActivityRequest {
+	r.visibility = &visibility
+	return r
+}
+
+// Activity tags to set, sent as form fields keyed by tag name with a boolean value, e.g. &#x60;tags[WithPet]&#x3D;true&#x60; (true adds, false removes). Supported tags: WithPet, Recovery, Competition, ForACause, Commute. Any other tag is rejected. This cannot be combined with the legacy commute param in the same request.
+func (r ApiCreateActivityRequest) Tags(tags string) ApiCreateActivityRequest {
+	r.tags = &tags
 	return r
 }
 
@@ -179,6 +193,12 @@ func (a *ActivitiesAPIService) CreateActivityExecute(r ApiCreateActivityRequest)
 	}
 	if r.commute != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "commute", r.commute, "", "")
+	}
+	if r.visibility != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "visibility", r.visibility, "", "")
+	}
+	if r.tags != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "tags", r.tags, "", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {

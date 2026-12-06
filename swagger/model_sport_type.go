@@ -23,8 +23,11 @@ const (
 	SPORTTYPE_ALPINE_SKI SportType = "AlpineSki"
 	SPORTTYPE_BACKCOUNTRY_SKI SportType = "BackcountrySki"
 	SPORTTYPE_BADMINTON SportType = "Badminton"
+	SPORTTYPE_BASKETBALL SportType = "Basketball"
 	SPORTTYPE_CANOEING SportType = "Canoeing"
+	SPORTTYPE_CRICKET SportType = "Cricket"
 	SPORTTYPE_CROSSFIT SportType = "Crossfit"
+	SPORTTYPE_DANCE SportType = "Dance"
 	SPORTTYPE_E_BIKE_RIDE SportType = "EBikeRide"
 	SPORTTYPE_ELLIPTICAL SportType = "Elliptical"
 	SPORTTYPE_E_MOUNTAIN_BIKE_RIDE SportType = "EMountainBikeRide"
@@ -39,6 +42,8 @@ const (
 	SPORTTYPE_KITESURF SportType = "Kitesurf"
 	SPORTTYPE_MOUNTAIN_BIKE_RIDE SportType = "MountainBikeRide"
 	SPORTTYPE_NORDIC_SKI SportType = "NordicSki"
+	SPORTTYPE_PADEL SportType = "Padel"
+	SPORTTYPE_PHYSICAL_THERAPY SportType = "PhysicalTherapy"
 	SPORTTYPE_PICKLEBALL SportType = "Pickleball"
 	SPORTTYPE_PILATES SportType = "Pilates"
 	SPORTTYPE_RACQUETBALL SportType = "Racquetball"
@@ -64,6 +69,7 @@ const (
 	SPORTTYPE_VIRTUAL_RIDE SportType = "VirtualRide"
 	SPORTTYPE_VIRTUAL_ROW SportType = "VirtualRow"
 	SPORTTYPE_VIRTUAL_RUN SportType = "VirtualRun"
+	SPORTTYPE_VOLLEYBALL SportType = "Volleyball"
 	SPORTTYPE_WALK SportType = "Walk"
 	SPORTTYPE_WEIGHT_TRAINING SportType = "WeightTraining"
 	SPORTTYPE_WHEELCHAIR SportType = "Wheelchair"
@@ -77,8 +83,11 @@ var AllowedSportTypeEnumValues = []SportType{
 	"AlpineSki",
 	"BackcountrySki",
 	"Badminton",
+	"Basketball",
 	"Canoeing",
+	"Cricket",
 	"Crossfit",
+	"Dance",
 	"EBikeRide",
 	"Elliptical",
 	"EMountainBikeRide",
@@ -93,6 +102,8 @@ var AllowedSportTypeEnumValues = []SportType{
 	"Kitesurf",
 	"MountainBikeRide",
 	"NordicSki",
+	"Padel",
+	"PhysicalTherapy",
 	"Pickleball",
 	"Pilates",
 	"Racquetball",
@@ -118,6 +129,7 @@ var AllowedSportTypeEnumValues = []SportType{
 	"VirtualRide",
 	"VirtualRow",
 	"VirtualRun",
+	"Volleyball",
 	"Walk",
 	"WeightTraining",
 	"Wheelchair",

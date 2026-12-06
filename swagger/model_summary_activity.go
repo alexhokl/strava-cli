@@ -24,6 +24,8 @@ type SummaryActivity struct {
 	Id *int64 `json:"id,omitempty"`
 	// The identifier provided at upload time
 	ExternalId *string `json:"external_id,omitempty"`
+	// The unique identifier of the upload in string format
+	IdStr *string `json:"id_str,omitempty"`
 	// The identifier of the upload that resulted in this activity
 	UploadId *int64 `json:"upload_id,omitempty"`
 	Athlete *MetaAthlete `json:"athlete,omitempty"`
@@ -61,9 +63,9 @@ type SummaryActivity struct {
 	CommentCount *int32 `json:"comment_count,omitempty"`
 	// The number of athletes for taking part in a group activity
 	AthleteCount *int32 `json:"athlete_count,omitempty"`
-	// The number of Instagram photos for this activity
+	// Deprecated, use total_photo_count
 	PhotoCount *int32 `json:"photo_count,omitempty"`
-	// The number of Instagram and Strava photos for this activity
+	// The number of media items (photo & video) attached to this activity
 	TotalPhotoCount *int32 `json:"total_photo_count,omitempty"`
 	Map *PolylineMap `json:"map,omitempty"`
 	// The name of the device used to record the activity
@@ -72,6 +74,8 @@ type SummaryActivity struct {
 	Trainer *bool `json:"trainer,omitempty"`
 	// Whether this activity is a commute
 	Commute *bool `json:"commute,omitempty"`
+	// The activity tags currently applied to this activity
+	Tags []string `json:"tags,omitempty"`
 	// Whether this activity was created manually
 	Manual *bool `json:"manual,omitempty"`
 	// Whether this activity is private
@@ -183,6 +187,38 @@ func (o *SummaryActivity) HasExternalId() bool {
 // SetExternalId gets a reference to the given string and assigns it to the ExternalId field.
 func (o *SummaryActivity) SetExternalId(v string) {
 	o.ExternalId = &v
+}
+
+// GetIdStr returns the IdStr field value if set, zero value otherwise.
+func (o *SummaryActivity) GetIdStr() string {
+	if o == nil || IsNil(o.IdStr) {
+		var ret string
+		return ret
+	}
+	return *o.IdStr
+}
+
+// GetIdStrOk returns a tuple with the IdStr field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SummaryActivity) GetIdStrOk() (*string, bool) {
+	if o == nil || IsNil(o.IdStr) {
+		return nil, false
+	}
+	return o.IdStr, true
+}
+
+// HasIdStr returns a boolean if a field has been set.
+func (o *SummaryActivity) HasIdStr() bool {
+	if o != nil && !IsNil(o.IdStr) {
+		return true
+	}
+
+	return false
+}
+
+// SetIdStr gets a reference to the given string and assigns it to the IdStr field.
+func (o *SummaryActivity) SetIdStr(v string) {
+	o.IdStr = &v
 }
 
 // GetUploadId returns the UploadId field value if set, zero value otherwise.
@@ -1017,6 +1053,38 @@ func (o *SummaryActivity) SetCommute(v bool) {
 	o.Commute = &v
 }
 
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *SummaryActivity) GetTags() []string {
+	if o == nil || IsNil(o.Tags) {
+		var ret []string
+		return ret
+	}
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SummaryActivity) GetTagsOk() ([]string, bool) {
+	if o == nil || IsNil(o.Tags) {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *SummaryActivity) HasTags() bool {
+	if o != nil && !IsNil(o.Tags) {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given []string and assigns it to the Tags field.
+func (o *SummaryActivity) SetTags(v []string) {
+	o.Tags = v
+}
+
 // GetManual returns the Manual field value if set, zero value otherwise.
 func (o *SummaryActivity) GetManual() bool {
 	if o == nil || IsNil(o.Manual) {
@@ -1513,6 +1581,9 @@ func (o SummaryActivity) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ExternalId) {
 		toSerialize["external_id"] = o.ExternalId
 	}
+	if !IsNil(o.IdStr) {
+		toSerialize["id_str"] = o.IdStr
+	}
 	if !IsNil(o.UploadId) {
 		toSerialize["upload_id"] = o.UploadId
 	}
@@ -1590,6 +1661,9 @@ func (o SummaryActivity) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Commute) {
 		toSerialize["commute"] = o.Commute
+	}
+	if !IsNil(o.Tags) {
+		toSerialize["tags"] = o.Tags
 	}
 	if !IsNil(o.Manual) {
 		toSerialize["manual"] = o.Manual

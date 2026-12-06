@@ -58,6 +58,7 @@ paths:
             application/json:
               example:
                 id: 1234567890987654321
+                id_str: "1234567890987654321"
                 username: marianne_t
                 resource_state: 3
                 firstname: Marianne
@@ -349,12 +350,6 @@ paths:
                 created_at: 2009-09-21T20:29:41Z
                 updated_at: 2018-02-15T09:04:18Z
                 total_elevation_gain: 155.733
-                map:
-                  id: s229781
-                  polyline: "}g|eFnpqjVl@En@Md@HbAd@d@^h@Xx@VbARjBDh@OPQf@w@d@k@XKXDFPH\\\
-                    EbGT`AV`@v@|@NTNb@?XOb@cAxAWLuE@eAFMBoAv@eBt@q@b@}@tAeAt@i@dAC`AFZj@dB?~@[h@MbAVn@b@b@\\\
-                    d@Eh@Qb@_@d@eB|@c@h@WfBK|AMpA?VF\\\\t@f@t@h@j@|@b@hCb@b@XTd@Bl@GtA?jAL`ALp@Tr@RXd@Rx@Pn@^Zh@Tx@Zf@`@FTCzDy@f@Yx@m@n@Op@VJr@"
-                  resource_state: 3
                 effort_count: 309974
                 athlete_count: 30623
                 star_count: 2428
@@ -545,7 +540,8 @@ paths:
       - SegmentEfforts
   /segments/explore:
     get:
-      description: Returns the top 10 segments matching a specified query.
+      description: Returns the top 10 segments matching a specified query. Available
+        only to Extended Access Tier apps with granted permission.
       operationId: exploreSegments
       parameters:
       - description: "The latitude and longitude for two points describing a rectangular\
@@ -798,6 +794,7 @@ paths:
             application/json:
               example:
                 id: 12345678987654321
+                id_str: "12345678987654321"
                 resource_state: 3
                 external_id: garmin_push_12345678987654321
                 upload_id: 98765432123456789
@@ -1014,6 +1011,7 @@ paths:
             application/json:
               example:
                 id: 12345678987654321
+                id_str: "12345678987654321"
                 resource_state: 3
                 external_id: garmin_push_12345678987654321
                 upload_id: 98765432123456789
@@ -1257,6 +1255,7 @@ paths:
                 sport_type: MountainBikeRide
                 workout_type: null
                 id: 154504250376823
+                id_str: "154504250376823"
                 external_id: garmin_push_12345678987654321
                 upload_id: 987654321234567891234
                 start_date: 2018-05-02T12:15:09Z
@@ -1313,6 +1312,7 @@ paths:
                 sport_type: MountainBikeRide
                 workout_type: null
                 id: 1234567809
+                id_str: "1234567809"
                 external_id: garmin_push_12345678987654321
                 upload_id: 1234567819
                 start_date: 2018-04-30T12:35:51Z
@@ -1632,157 +1632,6 @@ paths:
       summary: Get Club
       tags:
       - Clubs
-  /clubs/{id}/members:
-    get:
-      description: Returns a list of the athletes who are members of a given club.
-      operationId: getClubMembersById
-      parameters:
-      - description: The identifier of the club.
-        in: path
-        name: id
-        required: true
-        schema:
-          format: int64
-          type: integer
-      - description: Page number. Defaults to 1.
-        in: query
-        name: page
-        schema:
-          type: integer
-      - description: Number of items per page. Defaults to 30.
-        in: query
-        name: per_page
-        schema:
-          default: 30
-          type: integer
-      responses:
-        "200":
-          content:
-            application/json:
-              example:
-              - resource_state: 2
-                firstname: Peter
-                lastname: S.
-                membership: member
-                admin: false
-                owner: false
-              schema:
-                items:
-                  $ref: "#/components/schemas/ClubAthlete"
-                type: array
-          description: A list of club athlete representations.
-        default:
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Fault"
-          description: Unexpected error.
-      summary: List Club Members
-      tags:
-      - Clubs
-  /clubs/{id}/admins:
-    get:
-      description: Returns a list of the administrators of a given club.
-      operationId: getClubAdminsById
-      parameters:
-      - description: The identifier of the club.
-        in: path
-        name: id
-        required: true
-        schema:
-          format: int64
-          type: integer
-      - description: Page number. Defaults to 1.
-        in: query
-        name: page
-        schema:
-          type: integer
-      - description: Number of items per page. Defaults to 30.
-        in: query
-        name: per_page
-        schema:
-          default: 30
-          type: integer
-      responses:
-        "200":
-          content:
-            application/json:
-              example:
-              - resource_state: 2
-                firstname: Peter
-                lastname: S.
-              schema:
-                items:
-                  $ref: "#/components/schemas/SummaryAthlete"
-                type: array
-          description: A list of summary athlete representations.
-        default:
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Fault"
-          description: Unexpected error.
-      summary: List Club Administrators
-      tags:
-      - Clubs
-  /clubs/{id}/activities:
-    get:
-      description: Retrieve recent activities from members of a specific club. The
-        authenticated athlete must belong to the requested club in order to hit this
-        endpoint. Pagination is supported. Athlete profile visibility is respected
-        for all activities.
-      operationId: getClubActivitiesById
-      parameters:
-      - description: The identifier of the club.
-        in: path
-        name: id
-        required: true
-        schema:
-          format: int64
-          type: integer
-      - description: Page number. Defaults to 1.
-        in: query
-        name: page
-        schema:
-          type: integer
-      - description: Number of items per page. Defaults to 30.
-        in: query
-        name: per_page
-        schema:
-          default: 30
-          type: integer
-      responses:
-        "200":
-          content:
-            application/json:
-              example:
-              - resource_state: 2
-                athlete:
-                  resource_state: 2
-                  firstname: Peter
-                  lastname: S.
-                name: World Championship
-                distance: 2641.7
-                moving_time: 577
-                elapsed_time: 635
-                total_elevation_gain: 8.8
-                type: Ride
-                sport_type: MountainBikeRide
-                workout_type: null
-              schema:
-                items:
-                  $ref: "#/components/schemas/ClubActivity"
-                type: array
-          description: A list of activities.
-        default:
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Fault"
-          description: Unexpected error.
-      summary: List Club Activities
-      tags:
-      - Clubs
   /athlete/clubs:
     get:
       description: Returns a list of the clubs whose membership includes the authenticated
@@ -1951,15 +1800,11 @@ paths:
           type: integer
       responses:
         "200":
-          content:
-            application/gpx+xml:
-              schema:
-                format: binary
-                type: string
+          content: {}
           description: A GPX file with the route.
         default:
           content:
-            application/gpx+xml:
+            application/json:
               schema:
                 $ref: "#/components/schemas/Fault"
           description: Unexpected error.
@@ -1981,15 +1826,11 @@ paths:
           type: integer
       responses:
         "200":
-          content:
-            application/tcx+xml:
-              schema:
-                format: binary
-                type: string
+          content: {}
           description: A TCX file with the route.
         default:
           content:
-            application/tcx+xml:
+            application/json:
               schema:
                 $ref: "#/components/schemas/Fault"
           description: Unexpected error.
@@ -2345,71 +2186,71 @@ components:
     ActivityStats:
       description: A set of rolled-up statistics and totals for an athlete
       example:
-        recent_run_totals:
-          distance: 5.962134
-          achievement_count: 9
-          count: 1
-          elapsed_time: 2
-          elevation_gain: 7.0614014
-          moving_time: 5
-        all_run_totals:
-          distance: 5.962134
-          achievement_count: 9
-          count: 1
-          elapsed_time: 2
-          elevation_gain: 7.0614014
-          moving_time: 5
-        recent_swim_totals:
-          distance: 5.962134
-          achievement_count: 9
-          count: 1
-          elapsed_time: 2
-          elevation_gain: 7.0614014
-          moving_time: 5
         biggest_ride_distance: 0.8008281904610115
-        ytd_swim_totals:
-          distance: 5.962134
-          achievement_count: 9
-          count: 1
-          elapsed_time: 2
-          elevation_gain: 7.0614014
-          moving_time: 5
-        all_swim_totals:
-          distance: 5.962134
-          achievement_count: 9
-          count: 1
-          elapsed_time: 2
-          elevation_gain: 7.0614014
-          moving_time: 5
-        recent_ride_totals:
-          distance: 5.962134
-          achievement_count: 9
-          count: 1
-          elapsed_time: 2
-          elevation_gain: 7.0614014
-          moving_time: 5
         biggest_climb_elevation_gain: 6.027456183070403
+        recent_ride_totals:
+          count: 1
+          distance: 5.962134
+          moving_time: 5
+          elapsed_time: 2
+          elevation_gain: 7.0614014
+          achievement_count: 9
+        recent_run_totals:
+          count: 1
+          distance: 5.962134
+          moving_time: 5
+          elapsed_time: 2
+          elevation_gain: 7.0614014
+          achievement_count: 9
+        recent_swim_totals:
+          count: 1
+          distance: 5.962134
+          moving_time: 5
+          elapsed_time: 2
+          elevation_gain: 7.0614014
+          achievement_count: 9
         ytd_ride_totals:
-          distance: 5.962134
-          achievement_count: 9
           count: 1
+          distance: 5.962134
+          moving_time: 5
           elapsed_time: 2
           elevation_gain: 7.0614014
-          moving_time: 5
-        all_ride_totals:
-          distance: 5.962134
           achievement_count: 9
-          count: 1
-          elapsed_time: 2
-          elevation_gain: 7.0614014
-          moving_time: 5
         ytd_run_totals:
-          distance: 5.962134
-          achievement_count: 9
           count: 1
+          distance: 5.962134
+          moving_time: 5
           elapsed_time: 2
           elevation_gain: 7.0614014
+          achievement_count: 9
+        ytd_swim_totals:
+          count: 1
+          distance: 5.962134
           moving_time: 5
+          elapsed_time: 2
+          elevation_gain: 7.0614014
+          achievement_count: 9
+        all_ride_totals:
+          count: 1
+          distance: 5.962134
+          moving_time: 5
+          elapsed_time: 2
+          elevation_gain: 7.0614014
+          achievement_count: 9
+        all_run_totals:
+          count: 1
+          distance: 5.962134
+          moving_time: 5
+          elapsed_time: 2
+          elevation_gain: 7.0614014
+          achievement_count: 9
+        all_swim_totals:
+          count: 1
+          distance: 5.962134
+          moving_time: 5
+          elapsed_time: 2
+          elevation_gain: 7.0614014
+          achievement_count: 9
       properties:
         biggest_ride_distance:
           description: The longest distance ridden by the athlete.
@@ -2442,12 +2283,12 @@ components:
       description: A roll-up of metrics pertaining to a set of activities. Values
         are in seconds and meters.
       example:
-        distance: 5.962134
-        achievement_count: 9
         count: 1
+        distance: 5.962134
+        moving_time: 5
         elapsed_time: 2
         elevation_gain: 7.0614014
-        moving_time: 5
+        achievement_count: 9
       properties:
         count:
           description: The number of activities considered in this total.
@@ -2473,7 +2314,6 @@ components:
     Fault:
       description: Encapsulates the errors that may be returned from the API.
       example:
-        message: message
         errors:
         - code: code
           field: field
@@ -2481,6 +2321,7 @@ components:
         - code: code
           field: field
           resource: resource
+        message: message
       properties:
         errors:
           description: "The set of specific errors associated with this fault, if\
@@ -2549,84 +2390,85 @@ components:
             type: array
         type: object
       example:
-        profile_medium: profile_medium
-        country: country
-        firstname: firstname
-        ftp: 5
-        bikes:
-        - distance: 4.145608
-          resource_state: 2
-          name: name
-          id: id
-          primary: true
-        - distance: 4.145608
-          resource_state: 2
-          name: name
-          id: id
-          primary: true
-        city: city
-        resource_state: 6
-        profile: profile
-        sex: M
-        measurement_preference: feet
-        created_at: 2000-01-23T04:56:07.000+00:00
-        weight: 2.302136
-        summit: true
-        follower_count: 1
-        shoes:
-        - distance: 4.145608
-          resource_state: 2
-          name: name
-          id: id
-          primary: true
-        - distance: 4.145608
-          resource_state: 2
-          name: name
-          id: id
-          primary: true
-        lastname: lastname
-        premium: true
-        updated_at: 2000-01-23T04:56:07.000+00:00
-        clubs:
-        - profile_medium: profile_medium
-          country: country
-          private: true
-          featured: true
-          cover_photo: cover_photo
-          city: city
-          resource_state: 9
-          verified: true
-          url: url
-          activity_types:
-          - AlpineSki
-          - AlpineSki
-          name: name
-          id: 7
-          cover_photo_small: cover_photo_small
-          state: state
-          member_count: 3
-          sport_type: cycling
-        - profile_medium: profile_medium
-          country: country
-          private: true
-          featured: true
-          cover_photo: cover_photo
-          city: city
-          resource_state: 9
-          verified: true
-          url: url
-          activity_types:
-          - AlpineSki
-          - AlpineSki
-          name: name
-          id: 7
-          cover_photo_small: cover_photo_small
-          state: state
-          member_count: 3
-          sport_type: cycling
         id: 0
+        id_str: id_str
+        resource_state: 6
+        firstname: firstname
+        lastname: lastname
+        profile_medium: profile_medium
+        profile: profile
+        city: city
         state: state
+        country: country
+        sex: M
+        premium: true
+        summit: true
+        created_at: 2000-01-23T04:56:07.000+00:00
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        follower_count: 1
         friend_count: 5
+        measurement_preference: feet
+        ftp: 5
+        weight: 2.302136
+        clubs:
+        - id: 7
+          resource_state: 9
+          name: name
+          profile_medium: profile_medium
+          cover_photo: cover_photo
+          cover_photo_small: cover_photo_small
+          sport_type: cycling
+          activity_types:
+          - AlpineSki
+          - AlpineSki
+          city: city
+          state: state
+          country: country
+          private: true
+          member_count: 3
+          featured: true
+          verified: true
+          url: url
+        - id: 7
+          resource_state: 9
+          name: name
+          profile_medium: profile_medium
+          cover_photo: cover_photo
+          cover_photo_small: cover_photo_small
+          sport_type: cycling
+          activity_types:
+          - AlpineSki
+          - AlpineSki
+          city: city
+          state: state
+          country: country
+          private: true
+          member_count: 3
+          featured: true
+          verified: true
+          url: url
+        bikes:
+        - id: id
+          resource_state: 2
+          primary: true
+          name: name
+          distance: 4.145608
+        - id: id
+          resource_state: 2
+          primary: true
+          name: name
+          distance: 4.145608
+        shoes:
+        - id: id
+          resource_state: 2
+          primary: true
+          name: name
+          distance: 4.145608
+        - id: id
+          resource_state: 2
+          primary: true
+          name: name
+          distance: 4.145608
     SummaryAthlete:
       allOf:
       - $ref: "#/components/schemas/MetaAthlete"
@@ -2679,28 +2521,33 @@ components:
             type: string
         type: object
       example:
-        profile_medium: profile_medium
-        country: country
-        firstname: firstname
-        city: city
-        resource_state: 5
-        profile: profile
-        sex: M
-        created_at: 2000-01-23T04:56:07.000+00:00
-        summit: true
-        lastname: lastname
-        premium: true
-        updated_at: 2000-01-23T04:56:07.000+00:00
         id: 1
+        id_str: id_str
+        resource_state: 5
+        firstname: firstname
+        lastname: lastname
+        profile_medium: profile_medium
+        profile: profile
+        city: city
         state: state
+        country: country
+        sex: M
+        premium: true
+        summit: true
+        created_at: 2000-01-23T04:56:07.000+00:00
+        updated_at: 2000-01-23T04:56:07.000+00:00
     MetaAthlete:
       example:
         id: 2
+        id_str: id_str
       properties:
         id:
           description: The unique identifier of the athlete
           format: int64
           type: integer
+        id_str:
+          description: The unique identifier of the upload in string format
+          type: string
       type: object
     SummaryClub:
       allOf:
@@ -2755,24 +2602,24 @@ components:
             type: string
         type: object
       example:
-        profile_medium: profile_medium
-        country: country
-        private: true
-        featured: true
-        cover_photo: cover_photo
-        city: city
+        id: 7
         resource_state: 9
-        verified: true
-        url: url
+        name: name
+        profile_medium: profile_medium
+        cover_photo: cover_photo
+        cover_photo_small: cover_photo_small
+        sport_type: cycling
         activity_types:
         - AlpineSki
         - AlpineSki
-        name: name
-        id: 7
-        cover_photo_small: cover_photo_small
+        city: city
         state: state
+        country: country
+        private: true
         member_count: 3
-        sport_type: cycling
+        featured: true
+        verified: true
+        url: url
     MetaClub:
       properties:
         id:
@@ -2833,11 +2680,11 @@ components:
       type: string
     SummaryGear:
       example:
-        distance: 4.145608
-        resource_state: 2
-        name: name
         id: id
+        resource_state: 2
         primary: true
+        name: name
+        distance: 4.145608
       properties:
         id:
           description: The gear's unique identifier.
@@ -2957,83 +2804,83 @@ components:
             type: integer
         type: object
       example:
-        country: country
-        private: true
-        distance: 6.0274563
-        maximum_grade: 5.962134
-        climb_category: 3
-        city: city
-        created_at: 2000-01-23T04:56:07.000+00:00
-        updated_at: 2000-01-23T04:56:07.000+00:00
-        end_latlng:
-        - 9.301444
-        - 9.301444
-        activity_type: Ride
         id: 0
-        state: state
-        map:
-          summary_polyline: summary_polyline
-          id: id
-          polyline: polyline
+        name: name
+        activity_type: Ride
+        distance: 6.0274563
         average_grade: 1.4658129
-        athlete_count: 4
-        hazardous: true
+        maximum_grade: 5.962134
         elevation_high: 5.637377
-        athlete_pr_effort:
-          pr_elapsed_time: 4
-          pr_date: 2000-01-23T04:56:07.000+00:00
-          effort_count: 7
-          pr_activity_id: 2
-        athlete_segment_stats:
-          distance: 6.846853
-          start_date_local: 2000-01-23T04:56:07.000+00:00
-          activity_id: 1
-          elapsed_time: 1
-          is_kom: true
-          id: 1
-          start_date: 2000-01-23T04:56:07.000+00:00
-        total_elevation_gain: 7.4577446
+        elevation_low: 2.302136
         start_latlng:
         - 7.0614014
         - 7.0614014
-        elevation_low: 2.302136
-        name: name
+        end_latlng:
+        - 9.301444
+        - 9.301444
+        climb_category: 3
+        city: city
+        state: state
+        country: country
+        private: true
+        athlete_pr_effort:
+          pr_activity_id: 2
+          pr_elapsed_time: 4
+          pr_date: 2000-01-23T04:56:07.000+00:00
+          effort_count: 7
+        athlete_segment_stats:
+          id: 1
+          activity_id: 1
+          elapsed_time: 1
+          start_date: 2000-01-23T04:56:07.000+00:00
+          start_date_local: 2000-01-23T04:56:07.000+00:00
+          distance: 6.846853
+          is_kom: true
+        created_at: 2000-01-23T04:56:07.000+00:00
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        total_elevation_gain: 7.4577446
+        map:
+          id: id
+          polyline: polyline
+          summary_polyline: summary_polyline
         effort_count: 1
+        athlete_count: 4
+        hazardous: true
         star_count: 5
     SummarySegment:
       example:
-        country: country
-        private: true
+        id: 0
+        name: name
+        activity_type: Ride
         distance: 6.0274563
         average_grade: 1.4658129
         maximum_grade: 5.962134
-        climb_category: 3
-        city: city
         elevation_high: 5.637377
-        athlete_pr_effort:
-          pr_elapsed_time: 4
-          pr_date: 2000-01-23T04:56:07.000+00:00
-          effort_count: 7
-          pr_activity_id: 2
-        athlete_segment_stats:
-          distance: 6.846853
-          start_date_local: 2000-01-23T04:56:07.000+00:00
-          activity_id: 1
-          elapsed_time: 1
-          is_kom: true
-          id: 1
-          start_date: 2000-01-23T04:56:07.000+00:00
+        elevation_low: 2.302136
         start_latlng:
         - 7.0614014
         - 7.0614014
-        elevation_low: 2.302136
         end_latlng:
         - 9.301444
         - 9.301444
-        activity_type: Ride
-        name: name
-        id: 0
+        climb_category: 3
+        city: city
         state: state
+        country: country
+        private: true
+        athlete_pr_effort:
+          pr_activity_id: 2
+          pr_elapsed_time: 4
+          pr_date: 2000-01-23T04:56:07.000+00:00
+          effort_count: 7
+        athlete_segment_stats:
+          id: 1
+          activity_id: 1
+          elapsed_time: 1
+          start_date: 2000-01-23T04:56:07.000+00:00
+          start_date_local: 2000-01-23T04:56:07.000+00:00
+          distance: 6.846853
+          is_kom: true
       properties:
         id:
           description: The unique identifier of this segment
@@ -3117,10 +2964,10 @@ components:
       type: array
     SummaryPRSegmentEffort:
       example:
+        pr_activity_id: 2
         pr_elapsed_time: 4
         pr_date: 2000-01-23T04:56:07.000+00:00
         effort_count: 7
-        pr_activity_id: 2
       properties:
         pr_activity_id:
           description: The unique identifier of the activity related to the PR effort.
@@ -3139,13 +2986,13 @@ components:
       type: object
     SummarySegmentEffort:
       example:
-        distance: 6.846853
-        start_date_local: 2000-01-23T04:56:07.000+00:00
+        id: 1
         activity_id: 1
         elapsed_time: 1
-        is_kom: true
-        id: 1
         start_date: 2000-01-23T04:56:07.000+00:00
+        start_date_local: 2000-01-23T04:56:07.000+00:00
+        distance: 6.846853
+        is_kom: true
       properties:
         id:
           description: The unique identifier of this effort
@@ -3176,9 +3023,9 @@ components:
       type: object
     PolylineMap:
       example:
-        summary_polyline: summary_polyline
         id: id
         polyline: polyline
+        summary_polyline: summary_polyline
       properties:
         id:
           description: The identifier of the map
@@ -3251,62 +3098,63 @@ components:
             type: boolean
         type: object
       example:
-        average_cadence: 2.027123
-        kom_rank: 1
+        id: 0
+        activity_id: 6
+        elapsed_time: 1
+        start_date: 2000-01-23T04:56:07.000+00:00
+        start_date_local: 2000-01-23T04:56:07.000+00:00
         distance: 5.962134
+        is_kom: true
+        name: name
         activity:
           id: 5
-        hidden: true
         athlete:
           id: 2
-        max_heartrate: 1.2315135
-        start_date_local: 2000-01-23T04:56:07.000+00:00
-        end_index: 3
-        device_watts: true
-        average_watts: 4.145608
-        average_heartrate: 7.386282
+          id_str: id_str
+        moving_time: 7
         start_index: 9
+        end_index: 3
+        average_cadence: 2.027123
+        average_watts: 4.145608
+        device_watts: true
+        average_heartrate: 7.386282
+        max_heartrate: 1.2315135
         segment:
-          country: country
-          private: true
+          id: 0
+          name: name
+          activity_type: Ride
           distance: 6.0274563
           average_grade: 1.4658129
           maximum_grade: 5.962134
-          climb_category: 3
-          city: city
           elevation_high: 5.637377
-          athlete_pr_effort:
-            pr_elapsed_time: 4
-            pr_date: 2000-01-23T04:56:07.000+00:00
-            effort_count: 7
-            pr_activity_id: 2
-          athlete_segment_stats:
-            distance: 6.846853
-            start_date_local: 2000-01-23T04:56:07.000+00:00
-            activity_id: 1
-            elapsed_time: 1
-            is_kom: true
-            id: 1
-            start_date: 2000-01-23T04:56:07.000+00:00
+          elevation_low: 2.302136
           start_latlng:
           - 7.0614014
           - 7.0614014
-          elevation_low: 2.302136
           end_latlng:
           - 9.301444
           - 9.301444
-          activity_type: Ride
-          name: name
-          id: 0
+          climb_category: 3
+          city: city
           state: state
-        activity_id: 6
-        elapsed_time: 1
-        name: name
-        is_kom: true
-        id: 0
+          country: country
+          private: true
+          athlete_pr_effort:
+            pr_activity_id: 2
+            pr_elapsed_time: 4
+            pr_date: 2000-01-23T04:56:07.000+00:00
+            effort_count: 7
+          athlete_segment_stats:
+            id: 1
+            activity_id: 1
+            elapsed_time: 1
+            start_date: 2000-01-23T04:56:07.000+00:00
+            start_date_local: 2000-01-23T04:56:07.000+00:00
+            distance: 6.846853
+            is_kom: true
+        kom_rank: 1
         pr_rank: 1
-        moving_time: 7
-        start_date: 2000-01-23T04:56:07.000+00:00
+        hidden: true
     MetaActivity:
       example:
         id: 5
@@ -3319,33 +3167,33 @@ components:
     ExplorerResponse:
       example:
         segments:
-        - distance: 7.0614014
-          climb_category: 3
-          end_latlng:
-          - 5.637377
-          - 5.637377
-          climb_category_desc: NC
+        - id: 0
           name: name
-          id: 0
-          elev_difference: 2.302136
+          climb_category: 3
+          climb_category_desc: NC
           avg_grade: 1.4658129
           start_latlng:
           - 5.962134
           - 5.962134
+          end_latlng:
+          - 5.637377
+          - 5.637377
+          elev_difference: 2.302136
+          distance: 7.0614014
           points: points
-        - distance: 7.0614014
-          climb_category: 3
-          end_latlng:
-          - 5.637377
-          - 5.637377
-          climb_category_desc: NC
+        - id: 0
           name: name
-          id: 0
-          elev_difference: 2.302136
+          climb_category: 3
+          climb_category_desc: NC
           avg_grade: 1.4658129
           start_latlng:
           - 5.962134
           - 5.962134
+          end_latlng:
+          - 5.637377
+          - 5.637377
+          elev_difference: 2.302136
+          distance: 7.0614014
           points: points
       properties:
         segments:
@@ -3356,19 +3204,19 @@ components:
       type: object
     ExplorerSegment:
       example:
-        distance: 7.0614014
-        climb_category: 3
-        end_latlng:
-        - 5.637377
-        - 5.637377
-        climb_category_desc: NC
-        name: name
         id: 0
-        elev_difference: 2.302136
+        name: name
+        climb_category: 3
+        climb_category_desc: NC
         avg_grade: 1.4658129
         start_latlng:
         - 5.962134
         - 5.962134
+        end_latlng:
+        - 5.637377
+        - 5.637377
+        elev_difference: 2.302136
+        distance: 7.0614014
         points: points
       properties:
         id:
@@ -3475,375 +3323,389 @@ components:
             type: array
         type: object
       example:
-        comment_count: 7
-        segment_efforts:
-        - average_cadence: 2.027123
-          kom_rank: 1
-          distance: 5.962134
-          activity:
-            id: 5
-          hidden: true
-          athlete:
-            id: 2
-          max_heartrate: 1.2315135
-          start_date_local: 2000-01-23T04:56:07.000+00:00
-          end_index: 3
-          device_watts: true
-          average_watts: 4.145608
-          average_heartrate: 7.386282
-          start_index: 9
-          segment:
-            country: country
-            private: true
-            distance: 6.0274563
-            average_grade: 1.4658129
-            maximum_grade: 5.962134
-            climb_category: 3
-            city: city
-            elevation_high: 5.637377
-            athlete_pr_effort:
-              pr_elapsed_time: 4
-              pr_date: 2000-01-23T04:56:07.000+00:00
-              effort_count: 7
-              pr_activity_id: 2
-            athlete_segment_stats:
-              distance: 6.846853
-              start_date_local: 2000-01-23T04:56:07.000+00:00
-              activity_id: 1
-              elapsed_time: 1
-              is_kom: true
-              id: 1
-              start_date: 2000-01-23T04:56:07.000+00:00
-            start_latlng:
-            - 7.0614014
-            - 7.0614014
-            elevation_low: 2.302136
-            end_latlng:
-            - 9.301444
-            - 9.301444
-            activity_type: Ride
-            name: name
-            id: 0
-            state: state
-          activity_id: 6
-          elapsed_time: 1
-          name: name
-          is_kom: true
-          id: 0
-          pr_rank: 1
-          moving_time: 7
-          start_date: 2000-01-23T04:56:07.000+00:00
-        - average_cadence: 2.027123
-          kom_rank: 1
-          distance: 5.962134
-          activity:
-            id: 5
-          hidden: true
-          athlete:
-            id: 2
-          max_heartrate: 1.2315135
-          start_date_local: 2000-01-23T04:56:07.000+00:00
-          end_index: 3
-          device_watts: true
-          average_watts: 4.145608
-          average_heartrate: 7.386282
-          start_index: 9
-          segment:
-            country: country
-            private: true
-            distance: 6.0274563
-            average_grade: 1.4658129
-            maximum_grade: 5.962134
-            climb_category: 3
-            city: city
-            elevation_high: 5.637377
-            athlete_pr_effort:
-              pr_elapsed_time: 4
-              pr_date: 2000-01-23T04:56:07.000+00:00
-              effort_count: 7
-              pr_activity_id: 2
-            athlete_segment_stats:
-              distance: 6.846853
-              start_date_local: 2000-01-23T04:56:07.000+00:00
-              activity_id: 1
-              elapsed_time: 1
-              is_kom: true
-              id: 1
-              start_date: 2000-01-23T04:56:07.000+00:00
-            start_latlng:
-            - 7.0614014
-            - 7.0614014
-            elevation_low: 2.302136
-            end_latlng:
-            - 9.301444
-            - 9.301444
-            activity_type: Ride
-            name: name
-            id: 0
-            state: state
-          activity_id: 6
-          elapsed_time: 1
-          name: name
-          is_kom: true
-          id: 0
-          pr_rank: 1
-          moving_time: 7
-          start_date: 2000-01-23T04:56:07.000+00:00
-        has_kudoed: true
-        laps:
-        - pace_zone: 7
-          average_cadence: 3.3531933
-          activity:
-            id: 5
-          distance: 7.143538
-          athlete:
-            id: 2
-          start_date_local: 2000-01-23T04:56:07.000+00:00
-          end_index: 6
-          max_speed: 4.652396
-          lap_index: 0
-          total_elevation_gain: 3.05761
-          split: 3
-          start_index: 7
-          elapsed_time: 0
-          name: name
-          id: 6
-          average_speed: 3.0937452
-          moving_time: 8
-          start_date: 2000-01-23T04:56:07.000+00:00
-        - pace_zone: 7
-          average_cadence: 3.3531933
-          activity:
-            id: 5
-          distance: 7.143538
-          athlete:
-            id: 2
-          start_date_local: 2000-01-23T04:56:07.000+00:00
-          end_index: 6
-          max_speed: 4.652396
-          lap_index: 0
-          total_elevation_gain: 3.05761
-          split: 3
-          start_index: 7
-          elapsed_time: 0
-          name: name
-          id: 6
-          average_speed: 3.0937452
-          moving_time: 8
-          start_date: 2000-01-23T04:56:07.000+00:00
-        device_watts: true
-        type: AlpineSki
-        photos:
-          count: 6
-          primary:
-            urls:
-              key: urls
-            unique_id: unique_id
-            id: 8
-            source: 9
-        end_latlng: null
-        hide_from_home: true
-        upload_id_str: upload_id_str
-        splits_metric:
-        - pace_zone: 6
-          split: 5
-          distance: 6.965118
-          elapsed_time: 1
-          elevation_difference: 2.8841622
-          average_speed: 3.5571952
-          moving_time: 6
-        - pace_zone: 6
-          split: 5
-          distance: 6.965118
-          elapsed_time: 1
-          elevation_difference: 2.8841622
-          average_speed: 3.5571952
-          moving_time: 6
         id: 0
-        kudos_count: 4
-        kilojoules: 4.9652185
+        external_id: external_id
+        id_str: id_str
+        upload_id: 6
         athlete:
           id: 2
-        athlete_count: 1
-        max_speed: 1.1730742
-        best_efforts:
-        - average_cadence: 2.027123
-          kom_rank: 1
-          distance: 5.962134
-          activity:
-            id: 5
-          hidden: true
-          athlete:
-            id: 2
-          max_heartrate: 1.2315135
-          start_date_local: 2000-01-23T04:56:07.000+00:00
-          end_index: 3
-          device_watts: true
-          average_watts: 4.145608
-          average_heartrate: 7.386282
-          start_index: 9
-          segment:
-            country: country
-            private: true
-            distance: 6.0274563
-            average_grade: 1.4658129
-            maximum_grade: 5.962134
-            climb_category: 3
-            city: city
-            elevation_high: 5.637377
-            athlete_pr_effort:
-              pr_elapsed_time: 4
-              pr_date: 2000-01-23T04:56:07.000+00:00
-              effort_count: 7
-              pr_activity_id: 2
-            athlete_segment_stats:
-              distance: 6.846853
-              start_date_local: 2000-01-23T04:56:07.000+00:00
-              activity_id: 1
-              elapsed_time: 1
-              is_kom: true
-              id: 1
-              start_date: 2000-01-23T04:56:07.000+00:00
-            start_latlng:
-            - 7.0614014
-            - 7.0614014
-            elevation_low: 2.302136
-            end_latlng:
-            - 9.301444
-            - 9.301444
-            activity_type: Ride
-            name: name
-            id: 0
-            state: state
-          activity_id: 6
-          elapsed_time: 1
-          name: name
-          is_kom: true
-          id: 0
-          pr_rank: 1
-          moving_time: 7
-          start_date: 2000-01-23T04:56:07.000+00:00
-        - average_cadence: 2.027123
-          kom_rank: 1
-          distance: 5.962134
-          activity:
-            id: 5
-          hidden: true
-          athlete:
-            id: 2
-          max_heartrate: 1.2315135
-          start_date_local: 2000-01-23T04:56:07.000+00:00
-          end_index: 3
-          device_watts: true
-          average_watts: 4.145608
-          average_heartrate: 7.386282
-          start_index: 9
-          segment:
-            country: country
-            private: true
-            distance: 6.0274563
-            average_grade: 1.4658129
-            maximum_grade: 5.962134
-            climb_category: 3
-            city: city
-            elevation_high: 5.637377
-            athlete_pr_effort:
-              pr_elapsed_time: 4
-              pr_date: 2000-01-23T04:56:07.000+00:00
-              effort_count: 7
-              pr_activity_id: 2
-            athlete_segment_stats:
-              distance: 6.846853
-              start_date_local: 2000-01-23T04:56:07.000+00:00
-              activity_id: 1
-              elapsed_time: 1
-              is_kom: true
-              id: 1
-              start_date: 2000-01-23T04:56:07.000+00:00
-            start_latlng:
-            - 7.0614014
-            - 7.0614014
-            elevation_low: 2.302136
-            end_latlng:
-            - 9.301444
-            - 9.301444
-            activity_type: Ride
-            name: name
-            id: 0
-            state: state
-          activity_id: 6
-          elapsed_time: 1
-          name: name
-          is_kom: true
-          id: 0
-          pr_rank: 1
-          moving_time: 7
-          start_date: 2000-01-23T04:56:07.000+00:00
-        start_latlng:
-        - 3.6160767
-        - 3.6160767
-        achievement_count: 2
+          id_str: id_str
         name: name
-        embed_token: embed_token
-        commute: true
-        gear:
-          distance: 4.145608
-          resource_state: 2
-          name: name
-          id: id
-          primary: true
-        upload_id: 6
-        private: true
         distance: 1.4658129
-        timezone: timezone
-        description: description
-        external_id: external_id
-        manual: true
-        gear_id: gear_id
-        elev_low: 9.301444
-        device_name: device_name
-        flagged: true
-        trainer: true
-        total_photo_count: 1
-        workout_type: 6
-        elapsed_time: 5
-        map:
-          summary_polyline: summary_polyline
-          id: id
-          polyline: polyline
-        average_speed: 7.4577446
         moving_time: 5
-        splits_standard:
-        - pace_zone: 6
-          split: 5
-          distance: 6.965118
-          elapsed_time: 1
-          elevation_difference: 2.8841622
-          average_speed: 3.5571952
-          moving_time: 6
-        - pace_zone: 6
-          split: 5
-          distance: 6.965118
-          elapsed_time: 1
-          elevation_difference: 2.8841622
-          average_speed: 3.5571952
-          moving_time: 6
+        elapsed_time: 5
+        total_elevation_gain: 2.302136
+        elev_high: 7.0614014
+        elev_low: 9.301444
+        type: AlpineSki
         sport_type: AlpineSki
         start_date: 2000-01-23T04:56:07.000+00:00
         start_date_local: 2000-01-23T04:56:07.000+00:00
-        calories: 6.4384236
-        total_elevation_gain: 2.302136
-        average_watts: 5.025005
-        elev_high: 7.0614014
+        timezone: timezone
+        start_latlng:
+        - 3.6160767
+        - 3.6160767
+        end_latlng: null
+        achievement_count: 2
+        kudos_count: 4
+        comment_count: 7
+        athlete_count: 1
         photo_count: 1
+        total_photo_count: 1
+        map:
+          id: id
+          polyline: polyline
+          summary_polyline: summary_polyline
+        device_name: device_name
+        trainer: true
+        commute: true
+        tags:
+        - WithPet
+        - WithPet
+        manual: true
+        private: true
+        flagged: true
+        workout_type: 6
+        upload_id_str: upload_id_str
+        average_speed: 7.4577446
+        max_speed: 1.1730742
+        has_kudoed: true
+        hide_from_home: true
+        gear_id: gear_id
+        kilojoules: 4.9652185
+        average_watts: 5.025005
+        device_watts: true
         max_watts: 9
         weighted_average_watts: 9
+        description: description
+        photos:
+          count: 6
+          primary:
+            id: 8
+            source: 9
+            unique_id: unique_id
+            urls:
+              key: urls
+        gear:
+          id: id
+          resource_state: 2
+          primary: true
+          name: name
+          distance: 4.145608
+        calories: 6.4384236
+        segment_efforts:
+        - id: 0
+          activity_id: 6
+          elapsed_time: 1
+          start_date: 2000-01-23T04:56:07.000+00:00
+          start_date_local: 2000-01-23T04:56:07.000+00:00
+          distance: 5.962134
+          is_kom: true
+          name: name
+          activity:
+            id: 5
+          athlete:
+            id: 2
+            id_str: id_str
+          moving_time: 7
+          start_index: 9
+          end_index: 3
+          average_cadence: 2.027123
+          average_watts: 4.145608
+          device_watts: true
+          average_heartrate: 7.386282
+          max_heartrate: 1.2315135
+          segment:
+            id: 0
+            name: name
+            activity_type: Ride
+            distance: 6.0274563
+            average_grade: 1.4658129
+            maximum_grade: 5.962134
+            elevation_high: 5.637377
+            elevation_low: 2.302136
+            start_latlng:
+            - 7.0614014
+            - 7.0614014
+            end_latlng:
+            - 9.301444
+            - 9.301444
+            climb_category: 3
+            city: city
+            state: state
+            country: country
+            private: true
+            athlete_pr_effort:
+              pr_activity_id: 2
+              pr_elapsed_time: 4
+              pr_date: 2000-01-23T04:56:07.000+00:00
+              effort_count: 7
+            athlete_segment_stats:
+              id: 1
+              activity_id: 1
+              elapsed_time: 1
+              start_date: 2000-01-23T04:56:07.000+00:00
+              start_date_local: 2000-01-23T04:56:07.000+00:00
+              distance: 6.846853
+              is_kom: true
+          kom_rank: 1
+          pr_rank: 1
+          hidden: true
+        - id: 0
+          activity_id: 6
+          elapsed_time: 1
+          start_date: 2000-01-23T04:56:07.000+00:00
+          start_date_local: 2000-01-23T04:56:07.000+00:00
+          distance: 5.962134
+          is_kom: true
+          name: name
+          activity:
+            id: 5
+          athlete:
+            id: 2
+            id_str: id_str
+          moving_time: 7
+          start_index: 9
+          end_index: 3
+          average_cadence: 2.027123
+          average_watts: 4.145608
+          device_watts: true
+          average_heartrate: 7.386282
+          max_heartrate: 1.2315135
+          segment:
+            id: 0
+            name: name
+            activity_type: Ride
+            distance: 6.0274563
+            average_grade: 1.4658129
+            maximum_grade: 5.962134
+            elevation_high: 5.637377
+            elevation_low: 2.302136
+            start_latlng:
+            - 7.0614014
+            - 7.0614014
+            end_latlng:
+            - 9.301444
+            - 9.301444
+            climb_category: 3
+            city: city
+            state: state
+            country: country
+            private: true
+            athlete_pr_effort:
+              pr_activity_id: 2
+              pr_elapsed_time: 4
+              pr_date: 2000-01-23T04:56:07.000+00:00
+              effort_count: 7
+            athlete_segment_stats:
+              id: 1
+              activity_id: 1
+              elapsed_time: 1
+              start_date: 2000-01-23T04:56:07.000+00:00
+              start_date_local: 2000-01-23T04:56:07.000+00:00
+              distance: 6.846853
+              is_kom: true
+          kom_rank: 1
+          pr_rank: 1
+          hidden: true
+        embed_token: embed_token
+        splits_metric:
+        - average_speed: 3.5571952
+          distance: 6.965118
+          elapsed_time: 1
+          elevation_difference: 2.8841622
+          pace_zone: 6
+          moving_time: 6
+          split: 5
+        - average_speed: 3.5571952
+          distance: 6.965118
+          elapsed_time: 1
+          elevation_difference: 2.8841622
+          pace_zone: 6
+          moving_time: 6
+          split: 5
+        splits_standard:
+        - average_speed: 3.5571952
+          distance: 6.965118
+          elapsed_time: 1
+          elevation_difference: 2.8841622
+          pace_zone: 6
+          moving_time: 6
+          split: 5
+        - average_speed: 3.5571952
+          distance: 6.965118
+          elapsed_time: 1
+          elevation_difference: 2.8841622
+          pace_zone: 6
+          moving_time: 6
+          split: 5
+        laps:
+        - id: 6
+          activity:
+            id: 5
+          athlete:
+            id: 2
+            id_str: id_str
+          average_cadence: 3.3531933
+          average_speed: 3.0937452
+          distance: 7.143538
+          elapsed_time: 0
+          start_index: 7
+          end_index: 6
+          lap_index: 0
+          max_speed: 4.652396
+          moving_time: 8
+          name: name
+          pace_zone: 7
+          split: 3
+          start_date: 2000-01-23T04:56:07.000+00:00
+          start_date_local: 2000-01-23T04:56:07.000+00:00
+          total_elevation_gain: 3.05761
+        - id: 6
+          activity:
+            id: 5
+          athlete:
+            id: 2
+            id_str: id_str
+          average_cadence: 3.3531933
+          average_speed: 3.0937452
+          distance: 7.143538
+          elapsed_time: 0
+          start_index: 7
+          end_index: 6
+          lap_index: 0
+          max_speed: 4.652396
+          moving_time: 8
+          name: name
+          pace_zone: 7
+          split: 3
+          start_date: 2000-01-23T04:56:07.000+00:00
+          start_date_local: 2000-01-23T04:56:07.000+00:00
+          total_elevation_gain: 3.05761
+        best_efforts:
+        - id: 0
+          activity_id: 6
+          elapsed_time: 1
+          start_date: 2000-01-23T04:56:07.000+00:00
+          start_date_local: 2000-01-23T04:56:07.000+00:00
+          distance: 5.962134
+          is_kom: true
+          name: name
+          activity:
+            id: 5
+          athlete:
+            id: 2
+            id_str: id_str
+          moving_time: 7
+          start_index: 9
+          end_index: 3
+          average_cadence: 2.027123
+          average_watts: 4.145608
+          device_watts: true
+          average_heartrate: 7.386282
+          max_heartrate: 1.2315135
+          segment:
+            id: 0
+            name: name
+            activity_type: Ride
+            distance: 6.0274563
+            average_grade: 1.4658129
+            maximum_grade: 5.962134
+            elevation_high: 5.637377
+            elevation_low: 2.302136
+            start_latlng:
+            - 7.0614014
+            - 7.0614014
+            end_latlng:
+            - 9.301444
+            - 9.301444
+            climb_category: 3
+            city: city
+            state: state
+            country: country
+            private: true
+            athlete_pr_effort:
+              pr_activity_id: 2
+              pr_elapsed_time: 4
+              pr_date: 2000-01-23T04:56:07.000+00:00
+              effort_count: 7
+            athlete_segment_stats:
+              id: 1
+              activity_id: 1
+              elapsed_time: 1
+              start_date: 2000-01-23T04:56:07.000+00:00
+              start_date_local: 2000-01-23T04:56:07.000+00:00
+              distance: 6.846853
+              is_kom: true
+          kom_rank: 1
+          pr_rank: 1
+          hidden: true
+        - id: 0
+          activity_id: 6
+          elapsed_time: 1
+          start_date: 2000-01-23T04:56:07.000+00:00
+          start_date_local: 2000-01-23T04:56:07.000+00:00
+          distance: 5.962134
+          is_kom: true
+          name: name
+          activity:
+            id: 5
+          athlete:
+            id: 2
+            id_str: id_str
+          moving_time: 7
+          start_index: 9
+          end_index: 3
+          average_cadence: 2.027123
+          average_watts: 4.145608
+          device_watts: true
+          average_heartrate: 7.386282
+          max_heartrate: 1.2315135
+          segment:
+            id: 0
+            name: name
+            activity_type: Ride
+            distance: 6.0274563
+            average_grade: 1.4658129
+            maximum_grade: 5.962134
+            elevation_high: 5.637377
+            elevation_low: 2.302136
+            start_latlng:
+            - 7.0614014
+            - 7.0614014
+            end_latlng:
+            - 9.301444
+            - 9.301444
+            climb_category: 3
+            city: city
+            state: state
+            country: country
+            private: true
+            athlete_pr_effort:
+              pr_activity_id: 2
+              pr_elapsed_time: 4
+              pr_date: 2000-01-23T04:56:07.000+00:00
+              effort_count: 7
+            athlete_segment_stats:
+              id: 1
+              activity_id: 1
+              elapsed_time: 1
+              start_date: 2000-01-23T04:56:07.000+00:00
+              start_date_local: 2000-01-23T04:56:07.000+00:00
+              distance: 6.846853
+              is_kom: true
+          kom_rank: 1
+          pr_rank: 1
+          hidden: true
     SummaryActivity:
       allOf:
       - $ref: "#/components/schemas/MetaActivity"
       - properties:
           external_id:
             description: The identifier provided at upload time
+            type: string
+          id_str:
+            description: The unique identifier of the upload in string format
             type: string
           upload_id:
             description: The identifier of the upload that resulted in this activity
@@ -3909,10 +3771,11 @@ components:
             minimum: 1
             type: integer
           photo_count:
-            description: The number of Instagram photos for this activity
+            description: "Deprecated, use total_photo_count"
             type: integer
           total_photo_count:
-            description: The number of Instagram and Strava photos for this activity
+            description: The number of media items (photo & video) attached to this
+              activity
             type: integer
           map:
             $ref: "#/components/schemas/PolylineMap"
@@ -3925,6 +3788,17 @@ components:
           commute:
             description: Whether this activity is a commute
             type: boolean
+          tags:
+            description: The activity tags currently applied to this activity
+            items:
+              enum:
+              - WithPet
+              - Recovery
+              - Competition
+              - ForACause
+              - Commute
+              type: string
+            type: array
           manual:
             description: Whether this activity was created manually
             type: boolean
@@ -3979,55 +3853,60 @@ components:
             type: integer
         type: object
       example:
-        comment_count: 7
-        upload_id: 6
-        private: true
-        distance: 1.4658129
-        timezone: timezone
-        has_kudoed: true
-        external_id: external_id
-        device_watts: true
-        type: AlpineSki
-        manual: true
-        gear_id: gear_id
-        elev_low: 9.301444
-        device_name: device_name
-        flagged: true
-        end_latlng: null
-        trainer: true
-        hide_from_home: true
-        total_photo_count: 1
-        workout_type: 6
-        upload_id_str: upload_id_str
-        elapsed_time: 5
         id: 0
-        kudos_count: 4
-        map:
-          summary_polyline: summary_polyline
-          id: id
-          polyline: polyline
-        average_speed: 7.4577446
-        moving_time: 5
-        sport_type: AlpineSki
-        start_date: 2000-01-23T04:56:07.000+00:00
-        kilojoules: 4.9652185
+        external_id: external_id
+        id_str: id_str
+        upload_id: 6
         athlete:
           id: 2
-        athlete_count: 1
-        start_date_local: 2000-01-23T04:56:07.000+00:00
-        max_speed: 1.1730742
+          id_str: id_str
+        name: name
+        distance: 1.4658129
+        moving_time: 5
+        elapsed_time: 5
         total_elevation_gain: 2.302136
-        average_watts: 5.025005
+        elev_high: 7.0614014
+        elev_low: 9.301444
+        type: AlpineSki
+        sport_type: AlpineSki
+        start_date: 2000-01-23T04:56:07.000+00:00
+        start_date_local: 2000-01-23T04:56:07.000+00:00
+        timezone: timezone
         start_latlng:
         - 3.6160767
         - 3.6160767
-        elev_high: 7.0614014
-        photo_count: 1
+        end_latlng: null
         achievement_count: 2
-        max_watts: 9
-        name: name
-        weighted_average_watts: 9
+        kudos_count: 4
+        comment_count: 7
+        athlete_count: 1
+        photo_count: 1
+        total_photo_count: 1
+        map:
+          id: id
+          polyline: polyline
+          summary_polyline: summary_polyline
+        device_name: device_name
+        trainer: true
         commute: true
+        tags:
+        - WithPet
+        - WithPet
+        manual: true
+        private: true
+        flagged: true
+        workout_type: 6
+        upload_id_str: upload_id_str
+        average_speed: 7.4577446
+        max_speed: 1.1730742
+        has_kudoed: true
+        hide_from_home: true
+        gear_id: gear_id
+        kilojoules: 4.9652185
+        average_watts: 5.025005
+        device_watts: true
+        max_watts: 9
+        weighted_average_watts: 9
     SportType:
       description: An enumeration of the sport types an activity may have. Distinct
         from ActivityType in that it has new types (e.g. MountainBikeRide)
@@ -4035,8 +3914,11 @@ components:
       - AlpineSki
       - BackcountrySki
       - Badminton
+      - Basketball
       - Canoeing
+      - Cricket
       - Crossfit
+      - Dance
       - EBikeRide
       - Elliptical
       - EMountainBikeRide
@@ -4051,6 +3933,8 @@ components:
       - Kitesurf
       - MountainBikeRide
       - NordicSki
+      - Padel
+      - PhysicalTherapy
       - Pickleball
       - Pilates
       - Racquetball
@@ -4076,6 +3960,7 @@ components:
       - VirtualRide
       - VirtualRow
       - VirtualRun
+      - Volleyball
       - Walk
       - WeightTraining
       - Wheelchair
@@ -4087,11 +3972,11 @@ components:
       example:
         count: 6
         primary:
-          urls:
-            key: urls
-          unique_id: unique_id
           id: 8
           source: 9
+          unique_id: unique_id
+          urls:
+            key: urls
       properties:
         count:
           description: The number of photos
@@ -4101,13 +3986,13 @@ components:
       type: object
     Split:
       example:
-        pace_zone: 6
-        split: 5
+        average_speed: 3.5571952
         distance: 6.965118
         elapsed_time: 1
         elevation_difference: 2.8841622
-        average_speed: 3.5571952
+        pace_zone: 6
         moving_time: 6
+        split: 5
       properties:
         average_speed:
           description: "The average speed of this split, in meters per second"
@@ -4136,26 +4021,27 @@ components:
       type: object
     Lap:
       example:
-        pace_zone: 7
-        average_cadence: 3.3531933
+        id: 6
         activity:
           id: 5
-        distance: 7.143538
         athlete:
           id: 2
-        start_date_local: 2000-01-23T04:56:07.000+00:00
-        end_index: 6
-        max_speed: 4.652396
-        lap_index: 0
-        total_elevation_gain: 3.05761
-        split: 3
-        start_index: 7
-        elapsed_time: 0
-        name: name
-        id: 6
+          id_str: id_str
+        average_cadence: 3.3531933
         average_speed: 3.0937452
+        distance: 7.143538
+        elapsed_time: 0
+        start_index: 7
+        end_index: 6
+        lap_index: 0
+        max_speed: 4.652396
         moving_time: 8
+        name: name
+        pace_zone: 7
+        split: 3
         start_date: 2000-01-23T04:56:07.000+00:00
+        start_date_local: 2000-01-23T04:56:07.000+00:00
+        total_elevation_gain: 3.05761
       properties:
         id:
           description: The unique identifier of this lap
@@ -4219,14 +4105,16 @@ components:
       type: object
     UpdatableActivity:
       example:
-        trainer: true
-        hide_from_home: true
-        name: name
-        description: description
         commute: true
+        trainer: true
+        tags: {}
+        hide_from_home: true
+        description: description
+        name: name
         type: AlpineSki
-        gear_id: gear_id
         sport_type: AlpineSki
+        visibility: visibility
+        gear_id: gear_id
       properties:
         commute:
           description: Whether this activity is a commute
@@ -4234,6 +4122,15 @@ components:
         trainer:
           description: Whether this activity was recorded on a training machine
           type: boolean
+        tags:
+          additionalProperties: false
+          description: "Activity tags to set, keyed by tag name with a boolean value\
+            \ (true to add, false to remove). Only the tags you include are changed;\
+            \ any tag you omit — and every other tag on the activity — is left unchanged.\
+            \ Any tag outside the supported set is rejected. Commute is set here rather\
+            \ than via the legacy commute param, and the two cannot be combined in\
+            \ the same request."
+          type: object
         hide_from_home:
           description: Whether this activity is muted
           type: boolean
@@ -4247,6 +4144,11 @@ components:
           $ref: "#/components/schemas/ActivityType"
         sport_type:
           $ref: "#/components/schemas/SportType"
+        visibility:
+          description: The visibility of the activity. Can only be set to a more restrictive
+            visibility setting than currently set on the activity (Followers Only
+            or Only Me) by passing followers_only or only_me
+          type: string
         gear_id:
           description: Identifier for the gear associated with the activity. ‘none’
             clears gear from activity
@@ -4255,9 +4157,6 @@ components:
     ActivityZone:
       example:
         score: 0
-        sensor_based: true
-        custom_zones: true
-        max: 2
         distribution_buckets:
         - min: 6
           max: 1
@@ -4266,7 +4165,10 @@ components:
           max: 1
           time: 5
         type: heartrate
+        sensor_based: true
         points: 5
+        custom_zones: true
+        max: 2
       properties:
         score:
           type: integer
@@ -4311,25 +4213,26 @@ components:
         time: 5
     Comment:
       example:
-        athlete:
-          profile_medium: profile_medium
-          country: country
-          firstname: firstname
-          city: city
-          resource_state: 5
-          profile: profile
-          sex: M
-          created_at: 2000-01-23T04:56:07.000+00:00
-          summit: true
-          lastname: lastname
-          premium: true
-          updated_at: 2000-01-23T04:56:07.000+00:00
-          id: 1
-          state: state
-        activity_id: 6
-        created_at: 2000-01-23T04:56:07.000+00:00
         id: 0
+        activity_id: 6
         text: text
+        athlete:
+          id: 1
+          id_str: id_str
+          resource_state: 5
+          firstname: firstname
+          lastname: lastname
+          profile_medium: profile_medium
+          profile: profile
+          city: city
+          state: state
+          country: country
+          sex: M
+          premium: true
+          summit: true
+          created_at: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        created_at: 2000-01-23T04:56:07.000+00:00
       properties:
         id:
           description: The unique identifier of this comment
@@ -4373,97 +4276,28 @@ components:
             type: integer
         type: object
       example:
-        owner: true
-        profile_medium: profile_medium
-        country: country
-        private: true
-        featured: true
-        cover_photo: cover_photo
-        city: city
+        id: 0
         resource_state: 6
-        verified: true
-        admin: true
-        membership: member
-        url: url
-        following_count: 5
+        name: name
+        profile_medium: profile_medium
+        cover_photo: cover_photo
+        cover_photo_small: cover_photo_small
+        sport_type: cycling
         activity_types:
         - AlpineSki
         - AlpineSki
-        name: name
-        id: 0
-        cover_photo_small: cover_photo_small
+        city: city
         state: state
+        country: country
+        private: true
         member_count: 1
-        sport_type: cycling
-    ClubAthlete:
-      example:
-        owner: true
-        firstname: firstname
-        resource_state: 0
-        member: member
+        featured: true
+        verified: true
+        url: url
+        membership: member
         admin: true
-        lastname: lastname
-      properties:
-        resource_state:
-          description: "Resource state, indicates level of detail. Possible values:\
-            \ 1 -> \"meta\", 2 -> \"summary\", 3 -> \"detail\""
-          type: integer
-        firstname:
-          description: The athlete's first name.
-          type: string
-        lastname:
-          description: The athlete's last initial.
-          type: string
-        member:
-          description: The athlete's member status.
-          type: string
-        admin:
-          description: Whether the athlete is a club admin.
-          type: boolean
-        owner:
-          description: Whether the athlete is club owner.
-          type: boolean
-      type: object
-    ClubActivity:
-      example:
-        distance: 0.8008282
-        athlete:
-          id: 2
-        workout_type: 5
-        name: name
-        elapsed_time: 1
-        total_elevation_gain: 5.962134
-        type: AlpineSki
-        moving_time: 6
-        sport_type: AlpineSki
-      properties:
-        athlete:
-          $ref: "#/components/schemas/MetaAthlete"
-        name:
-          description: The name of the activity
-          type: string
-        distance:
-          description: "The activity's distance, in meters"
-          format: float
-          type: number
-        moving_time:
-          description: "The activity's moving time, in seconds"
-          type: integer
-        elapsed_time:
-          description: "The activity's elapsed time, in seconds"
-          type: integer
-        total_elevation_gain:
-          description: The activity's total elevation gain.
-          format: float
-          type: number
-        type:
-          $ref: "#/components/schemas/ActivityType"
-        sport_type:
-          $ref: "#/components/schemas/SportType"
-        workout_type:
-          description: The activity's workout type
-          type: integer
-      type: object
+        owner: true
+        following_count: 5
     DetailedGear:
       allOf:
       - $ref: "#/components/schemas/SummaryGear"
@@ -4482,140 +4316,141 @@ components:
             type: string
         type: object
       example:
-        distance: 6.0274563
-        model_name: model_name
-        resource_state: 0
-        name: name
-        description: description
-        brand_name: brand_name
         id: id
-        frame_type: 1
+        resource_state: 0
         primary: true
+        name: name
+        distance: 6.0274563
+        brand_name: brand_name
+        model_name: model_name
+        frame_type: 1
+        description: description
     Route:
       example:
-        private: true
-        distance: 0.8008282
         athlete:
-          profile_medium: profile_medium
-          country: country
-          firstname: firstname
-          city: city
-          resource_state: 5
-          profile: profile
-          sex: M
-          created_at: 2000-01-23T04:56:07.000+00:00
-          summit: true
-          lastname: lastname
-          premium: true
-          updated_at: 2000-01-23T04:56:07.000+00:00
           id: 1
+          id_str: id_str
+          resource_state: 5
+          firstname: firstname
+          lastname: lastname
+          profile_medium: profile_medium
+          profile: profile
+          city: city
           state: state
+          country: country
+          sex: M
+          premium: true
+          summit: true
+          created_at: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2000-01-23T04:56:07.000+00:00
         description: description
-        created_at: 2000-01-23T04:56:07.000+00:00
+        distance: 0.8008282
         elevation_gain: 6.0274563
-        type: 5
-        estimated_moving_time: 7
-        waypoints:
-        - distance_into_route: 2.027123
-          target_latlng:
-          - 3.6160767
-          - 3.6160767
-          description: description
-          categories:
-          - categories
-          - categories
-          title: title
-          latlng:
-          - 9.301444
-          - 9.301444
-        - distance_into_route: 2.027123
-          target_latlng:
-          - 3.6160767
-          - 3.6160767
-          description: description
-          categories:
-          - categories
-          - categories
-          title: title
-          latlng:
-          - 9.301444
-          - 9.301444
-        segments:
-        - country: country
-          private: true
-          distance: 6.0274563
-          average_grade: 1.4658129
-          maximum_grade: 5.962134
-          climb_category: 3
-          city: city
-          elevation_high: 5.637377
-          athlete_pr_effort:
-            pr_elapsed_time: 4
-            pr_date: 2000-01-23T04:56:07.000+00:00
-            effort_count: 7
-            pr_activity_id: 2
-          athlete_segment_stats:
-            distance: 6.846853
-            start_date_local: 2000-01-23T04:56:07.000+00:00
-            activity_id: 1
-            elapsed_time: 1
-            is_kom: true
-            id: 1
-            start_date: 2000-01-23T04:56:07.000+00:00
-          start_latlng:
-          - 7.0614014
-          - 7.0614014
-          elevation_low: 2.302136
-          end_latlng:
-          - 9.301444
-          - 9.301444
-          activity_type: Ride
-          name: name
-          id: 0
-          state: state
-        - country: country
-          private: true
-          distance: 6.0274563
-          average_grade: 1.4658129
-          maximum_grade: 5.962134
-          climb_category: 3
-          city: city
-          elevation_high: 5.637377
-          athlete_pr_effort:
-            pr_elapsed_time: 4
-            pr_date: 2000-01-23T04:56:07.000+00:00
-            effort_count: 7
-            pr_activity_id: 2
-          athlete_segment_stats:
-            distance: 6.846853
-            start_date_local: 2000-01-23T04:56:07.000+00:00
-            activity_id: 1
-            elapsed_time: 1
-            is_kom: true
-            id: 1
-            start_date: 2000-01-23T04:56:07.000+00:00
-          start_latlng:
-          - 7.0614014
-          - 7.0614014
-          elevation_low: 2.302136
-          end_latlng:
-          - 9.301444
-          - 9.301444
-          activity_type: Ride
-          name: name
-          id: 0
-          state: state
-        starred: true
-        updated_at: 2000-01-23T04:56:07.000+00:00
-        sub_type: 2
-        id_str: id_str
-        name: name
         id: 1
+        id_str: id_str
         map:
-          summary_polyline: summary_polyline
           id: id
           polyline: polyline
+          summary_polyline: summary_polyline
+        name: name
+        private: true
+        starred: true
         timestamp: 5
+        type: 5
+        sub_type: 2
+        created_at: 2000-01-23T04:56:07.000+00:00
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        estimated_moving_time: 7
+        segments:
+        - id: 0
+          name: name
+          activity_type: Ride
+          distance: 6.0274563
+          average_grade: 1.4658129
+          maximum_grade: 5.962134
+          elevation_high: 5.637377
+          elevation_low: 2.302136
+          start_latlng:
+          - 7.0614014
+          - 7.0614014
+          end_latlng:
+          - 9.301444
+          - 9.301444
+          climb_category: 3
+          city: city
+          state: state
+          country: country
+          private: true
+          athlete_pr_effort:
+            pr_activity_id: 2
+            pr_elapsed_time: 4
+            pr_date: 2000-01-23T04:56:07.000+00:00
+            effort_count: 7
+          athlete_segment_stats:
+            id: 1
+            activity_id: 1
+            elapsed_time: 1
+            start_date: 2000-01-23T04:56:07.000+00:00
+            start_date_local: 2000-01-23T04:56:07.000+00:00
+            distance: 6.846853
+            is_kom: true
+        - id: 0
+          name: name
+          activity_type: Ride
+          distance: 6.0274563
+          average_grade: 1.4658129
+          maximum_grade: 5.962134
+          elevation_high: 5.637377
+          elevation_low: 2.302136
+          start_latlng:
+          - 7.0614014
+          - 7.0614014
+          end_latlng:
+          - 9.301444
+          - 9.301444
+          climb_category: 3
+          city: city
+          state: state
+          country: country
+          private: true
+          athlete_pr_effort:
+            pr_activity_id: 2
+            pr_elapsed_time: 4
+            pr_date: 2000-01-23T04:56:07.000+00:00
+            effort_count: 7
+          athlete_segment_stats:
+            id: 1
+            activity_id: 1
+            elapsed_time: 1
+            start_date: 2000-01-23T04:56:07.000+00:00
+            start_date_local: 2000-01-23T04:56:07.000+00:00
+            distance: 6.846853
+            is_kom: true
+        waypoints:
+        - latlng:
+          - 9.301444
+          - 9.301444
+          target_latlng:
+          - 3.6160767
+          - 3.6160767
+          categories:
+          - categories
+          - categories
+          title: title
+          description: description
+          distance_into_route: 2.027123
+        - latlng:
+          - 9.301444
+          - 9.301444
+          target_latlng:
+          - 3.6160767
+          - 3.6160767
+          categories:
+          - categories
+          - categories
+          title: title
+          description: description
+          distance_into_route: 2.027123
       properties:
         athlete:
           $ref: "#/components/schemas/SummaryAthlete"
@@ -4652,11 +4487,12 @@ components:
           description: An epoch timestamp of when the route was created
           type: integer
         type:
-          description: "This route's type (1 for ride, 2 for runs)"
+          description: "This route's type (1 = Ride, 2 = Run, 3 = Walk, 4 = Hike,\
+            \ 5 = Trail Run, 6 = Gravel Ride, 7 = Mountain Bike Ride)"
           type: integer
         sub_type:
-          description: "This route's sub-type (1 for road, 2 for mountain bike, 3\
-            \ for cross, 4 for trail, 5 for mixed)"
+          description: "This route's sub-type (1 = Road, 2 = MTB, 3 = Gravel, 4 =\
+            \ Trail, 5 = Mixed)"
           type: integer
         created_at:
           description: The time at which the route was created
@@ -4684,18 +4520,18 @@ components:
       type: object
     Waypoint:
       example:
-        distance_into_route: 2.027123
+        latlng:
+        - 9.301444
+        - 9.301444
         target_latlng:
         - 3.6160767
         - 3.6160767
-        description: description
         categories:
         - categories
         - categories
         title: title
-        latlng:
-        - 9.301444
-        - 9.301444
+        description: description
+        distance_into_route: 2.027123
       properties:
         latlng:
           description: "A pair of latitude/longitude coordinates, represented as an\
@@ -4734,12 +4570,12 @@ components:
       type: object
     Upload:
       example:
-        id_str: id_str
-        activity_id: 6
-        external_id: external_id
         id: 0
+        id_str: id_str
+        external_id: external_id
         error: error
         status: status
+        activity_id: 6
       properties:
         id:
           description: The unique identifier of the upload
@@ -4764,85 +4600,85 @@ components:
       type: object
     StreamSet:
       example:
-        altitude:
-          data:
-          - 9.301444
-          - 9.301444
-          series_type: distance
-          resolution: low
-          original_size: 7
-        temp:
-          data:
-          - 1
-          - 1
-          series_type: distance
-          resolution: low
-          original_size: 7
-        velocity_smooth:
-          data:
-          - 2.027123
-          - 2.027123
-          series_type: distance
-          resolution: low
-          original_size: 3
-        watts:
-          data:
-          - 6
-          - 6
-          series_type: distance
-          resolution: low
-          original_size: 1
-        distance:
-          data:
-          - 5.962134
-          - 5.962134
-          series_type: distance
-          resolution: low
-          original_size: 1
-        heartrate:
-          data:
-          - 7
-          - 7
-          series_type: distance
-          resolution: low
-          original_size: 4
         time:
-          data:
-          - 6
-          - 6
-          series_type: distance
-          resolution: low
           original_size: 0
-        moving:
-          data:
-          - true
-          - true
-          series_type: distance
           resolution: low
-          original_size: 4
-        latlng:
-          data:
-          - - 2.302136
-            - 2.302136
-          - - 2.302136
-            - 2.302136
           series_type: distance
-          resolution: low
-          original_size: 5
-        cadence:
           data:
-          - 1
-          - 1
-          series_type: distance
-          resolution: low
+          - 6
+          - 6
+        distance:
           original_size: 1
+          resolution: low
+          series_type: distance
+          data:
+          - 5.962134
+          - 5.962134
+        latlng:
+          original_size: 5
+          resolution: low
+          series_type: distance
+          data:
+          - - 2.302136
+            - 2.302136
+          - - 2.302136
+            - 2.302136
+        altitude:
+          original_size: 7
+          resolution: low
+          series_type: distance
+          data:
+          - 9.301444
+          - 9.301444
+        velocity_smooth:
+          original_size: 3
+          resolution: low
+          series_type: distance
+          data:
+          - 2.027123
+          - 2.027123
+        heartrate:
+          original_size: 4
+          resolution: low
+          series_type: distance
+          data:
+          - 7
+          - 7
+        cadence:
+          original_size: 1
+          resolution: low
+          series_type: distance
+          data:
+          - 1
+          - 1
+        watts:
+          original_size: 1
+          resolution: low
+          series_type: distance
+          data:
+          - 6
+          - 6
+        temp:
+          original_size: 7
+          resolution: low
+          series_type: distance
+          data:
+          - 1
+          - 1
+        moving:
+          original_size: 4
+          resolution: low
+          series_type: distance
+          data:
+          - true
+          - true
         grade_smooth:
+          original_size: 5
+          resolution: low
+          series_type: distance
           data:
           - 9.965781
           - 9.965781
-          series_type: distance
-          resolution: low
-          original_size: 5
       properties:
         time:
           $ref: "#/components/schemas/TimeStream"
@@ -4878,12 +4714,12 @@ components:
             type: array
         type: object
       example:
+        original_size: 0
+        resolution: low
+        series_type: distance
         data:
         - 6
         - 6
-        series_type: distance
-        resolution: low
-        original_size: 0
     BaseStream:
       properties:
         original_size:
@@ -4915,12 +4751,12 @@ components:
             type: array
         type: object
       example:
+        original_size: 1
+        resolution: low
+        series_type: distance
         data:
         - 5.962134
         - 5.962134
-        series_type: distance
-        resolution: low
-        original_size: 1
     LatLngStream:
       allOf:
       - $ref: "#/components/schemas/BaseStream"
@@ -4932,14 +4768,14 @@ components:
             type: array
         type: object
       example:
+        original_size: 5
+        resolution: low
+        series_type: distance
         data:
         - - 2.302136
           - 2.302136
         - - 2.302136
           - 2.302136
-        series_type: distance
-        resolution: low
-        original_size: 5
     AltitudeStream:
       allOf:
       - $ref: "#/components/schemas/BaseStream"
@@ -4952,12 +4788,12 @@ components:
             type: array
         type: object
       example:
+        original_size: 7
+        resolution: low
+        series_type: distance
         data:
         - 9.301444
         - 9.301444
-        series_type: distance
-        resolution: low
-        original_size: 7
     SmoothVelocityStream:
       allOf:
       - $ref: "#/components/schemas/BaseStream"
@@ -4971,12 +4807,12 @@ components:
             type: array
         type: object
       example:
+        original_size: 3
+        resolution: low
+        series_type: distance
         data:
         - 2.027123
         - 2.027123
-        series_type: distance
-        resolution: low
-        original_size: 3
     HeartrateStream:
       allOf:
       - $ref: "#/components/schemas/BaseStream"
@@ -4989,12 +4825,12 @@ components:
             type: array
         type: object
       example:
+        original_size: 4
+        resolution: low
+        series_type: distance
         data:
         - 7
         - 7
-        series_type: distance
-        resolution: low
-        original_size: 4
     CadenceStream:
       allOf:
       - $ref: "#/components/schemas/BaseStream"
@@ -5007,12 +4843,12 @@ components:
             type: array
         type: object
       example:
+        original_size: 1
+        resolution: low
+        series_type: distance
         data:
         - 1
         - 1
-        series_type: distance
-        resolution: low
-        original_size: 1
     PowerStream:
       allOf:
       - $ref: "#/components/schemas/BaseStream"
@@ -5024,12 +4860,12 @@ components:
             type: array
         type: object
       example:
+        original_size: 1
+        resolution: low
+        series_type: distance
         data:
         - 6
         - 6
-        series_type: distance
-        resolution: low
-        original_size: 1
     TemperatureStream:
       allOf:
       - $ref: "#/components/schemas/BaseStream"
@@ -5042,12 +4878,12 @@ components:
             type: array
         type: object
       example:
+        original_size: 7
+        resolution: low
+        series_type: distance
         data:
         - 1
         - 1
-        series_type: distance
-        resolution: low
-        original_size: 7
     MovingStream:
       allOf:
       - $ref: "#/components/schemas/BaseStream"
@@ -5060,12 +4896,12 @@ components:
             type: array
         type: object
       example:
+        original_size: 4
+        resolution: low
+        series_type: distance
         data:
         - true
         - true
-        series_type: distance
-        resolution: low
-        original_size: 4
     SmoothGradeStream:
       allOf:
       - $ref: "#/components/schemas/BaseStream"
@@ -5079,12 +4915,12 @@ components:
             type: array
         type: object
       example:
+        original_size: 5
+        resolution: low
+        series_type: distance
         data:
         - 9.965781
         - 9.965781
-        series_type: distance
-        resolution: low
-        original_size: 5
     starSegment_request:
       properties:
         starred:
@@ -5129,6 +4965,17 @@ components:
           description: Set to 1 to mark as commute.
           format: int32
           type: integer
+        visibility:
+          description: Set the activity's visibility to a more restrictive visibility
+            setting (Followers Only or Only Me) by passing followers_only or only_me
+          type: string
+        tags:
+          description: "Activity tags to set, sent as form fields keyed by tag name\
+            \ with a boolean value, e.g. `tags[WithPet]=true` (true adds, false removes).\
+            \ Supported tags: WithPet, Recovery, Competition, ForACause, Commute.\
+            \ Any other tag is rejected. This cannot be combined with the legacy commute\
+            \ param in the same request."
+          type: string
       required:
       - elapsed_time
       - name
@@ -5154,6 +5001,17 @@ components:
         commute:
           description: Whether the resulting activity should be tagged as a commute.
           type: string
+        visibility:
+          description: Set the activity's visibility to a more restrictive visibility
+            setting (Followers Only or Only Me) by passing followers_only or only_me
+          type: string
+        tags:
+          description: "Activity tags to set on the resulting activity, sent as form\
+            \ fields keyed by tag name with a boolean value, e.g. `tags[WithPet]=true`\
+            \ (true adds, false removes). Supported tags: WithPet, Recovery, Competition,\
+            \ ForACause, Commute. Any other tag is rejected. This cannot be combined\
+            \ with the legacy commute param in the same request."
+          type: string
         data_type:
           description: The format of the uploaded file.
           enum:
@@ -5170,11 +5028,11 @@ components:
       type: object
     PhotosSummary_primary:
       example:
-        urls:
-          key: urls
-        unique_id: unique_id
         id: 8
         source: 9
+        unique_id: unique_id
+        urls:
+          key: urls
       properties:
         id:
           format: int64

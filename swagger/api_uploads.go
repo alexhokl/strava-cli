@@ -32,6 +32,8 @@ type ApiCreateUploadRequest struct {
 	description *string
 	trainer *string
 	commute *string
+	visibility *string
+	tags *string
 	dataType *string
 	externalId *string
 }
@@ -63,6 +65,18 @@ func (r ApiCreateUploadRequest) Trainer(trainer string) ApiCreateUploadRequest {
 // Whether the resulting activity should be tagged as a commute.
 func (r ApiCreateUploadRequest) Commute(commute string) ApiCreateUploadRequest {
 	r.commute = &commute
+	return r
+}
+
+// Set the activity&#39;s visibility to a more restrictive visibility setting (Followers Only or Only Me) by passing followers_only or only_me
+func (r ApiCreateUploadRequest) Visibility(visibility string) ApiCreateUploadRequest {
+	r.visibility = &visibility
+	return r
+}
+
+// Activity tags to set on the resulting activity, sent as form fields keyed by tag name with a boolean value, e.g. &#x60;tags[WithPet]&#x3D;true&#x60; (true adds, false removes). Supported tags: WithPet, Recovery, Competition, ForACause, Commute. Any other tag is rejected. This cannot be combined with the legacy commute param in the same request.
+func (r ApiCreateUploadRequest) Tags(tags string) ApiCreateUploadRequest {
+	r.tags = &tags
 	return r
 }
 
@@ -161,6 +175,12 @@ func (a *UploadsAPIService) CreateUploadExecute(r ApiCreateUploadRequest) (*Uplo
 	}
 	if r.commute != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "commute", r.commute, "", "")
+	}
+	if r.visibility != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "visibility", r.visibility, "", "")
+	}
+	if r.tags != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "tags", r.tags, "", "")
 	}
 	if r.dataType != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "data_type", r.dataType, "", "")

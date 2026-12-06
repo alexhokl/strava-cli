@@ -6,11 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Commute** | Pointer to **bool** | Whether this activity is a commute | [optional] 
 **Trainer** | Pointer to **bool** | Whether this activity was recorded on a training machine | [optional] 
+**Tags** | Pointer to **map[string]interface{}** | Activity tags to set, keyed by tag name with a boolean value (true to add, false to remove). Only the tags you include are changed; any tag you omit — and every other tag on the activity — is left unchanged. Any tag outside the supported set is rejected. Commute is set here rather than via the legacy commute param, and the two cannot be combined in the same request. | [optional] 
 **HideFromHome** | Pointer to **bool** | Whether this activity is muted | [optional] 
 **Description** | Pointer to **string** | The description of the activity | [optional] 
 **Name** | Pointer to **string** | The name of the activity | [optional] 
 **Type** | Pointer to [**ActivityType**](ActivityType.md) |  | [optional] 
 **SportType** | Pointer to [**SportType**](SportType.md) |  | [optional] 
+**Visibility** | Pointer to **string** | The visibility of the activity. Can only be set to a more restrictive visibility setting than currently set on the activity (Followers Only or Only Me) by passing followers_only or only_me | [optional] 
 **GearId** | Pointer to **string** | Identifier for the gear associated with the activity. ‘none’ clears gear from activity | [optional] 
 
 ## Methods
@@ -81,6 +83,31 @@ SetTrainer sets Trainer field to given value.
 `func (o *UpdatableActivity) HasTrainer() bool`
 
 HasTrainer returns a boolean if a field has been set.
+
+### GetTags
+
+`func (o *UpdatableActivity) GetTags() map[string]interface{}`
+
+GetTags returns the Tags field if non-nil, zero value otherwise.
+
+### GetTagsOk
+
+`func (o *UpdatableActivity) GetTagsOk() (*map[string]interface{}, bool)`
+
+GetTagsOk returns a tuple with the Tags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTags
+
+`func (o *UpdatableActivity) SetTags(v map[string]interface{})`
+
+SetTags sets Tags field to given value.
+
+### HasTags
+
+`func (o *UpdatableActivity) HasTags() bool`
+
+HasTags returns a boolean if a field has been set.
 
 ### GetHideFromHome
 
@@ -206,6 +233,31 @@ SetSportType sets SportType field to given value.
 `func (o *UpdatableActivity) HasSportType() bool`
 
 HasSportType returns a boolean if a field has been set.
+
+### GetVisibility
+
+`func (o *UpdatableActivity) GetVisibility() string`
+
+GetVisibility returns the Visibility field if non-nil, zero value otherwise.
+
+### GetVisibilityOk
+
+`func (o *UpdatableActivity) GetVisibilityOk() (*string, bool)`
+
+GetVisibilityOk returns a tuple with the Visibility field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVisibility
+
+`func (o *UpdatableActivity) SetVisibility(v string)`
+
+SetVisibility sets Visibility field to given value.
+
+### HasVisibility
+
+`func (o *UpdatableActivity) HasVisibility() bool`
+
+HasVisibility returns a boolean if a field has been set.
 
 ### GetGearId
 

@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 ## CreateActivity
 
-> DetailedActivity CreateActivity(ctx).Name(name).SportType(sportType).StartDateLocal(startDateLocal).ElapsedTime(elapsedTime).Type_(type_).Description(description).Distance(distance).Trainer(trainer).Commute(commute).Execute()
+> DetailedActivity CreateActivity(ctx).Name(name).SportType(sportType).StartDateLocal(startDateLocal).ElapsedTime(elapsedTime).Type_(type_).Description(description).Distance(distance).Trainer(trainer).Commute(commute).Visibility(visibility).Tags(tags).Execute()
 
 Create an Activity
 
@@ -46,10 +46,12 @@ func main() {
 	distance := float32(3.4) // float32 | In meters. (optional)
 	trainer := int32(56) // int32 | Set to 1 to mark as a trainer activity. (optional)
 	commute := int32(56) // int32 | Set to 1 to mark as commute. (optional)
+	visibility := "visibility_example" // string | Set the activity's visibility to a more restrictive visibility setting (Followers Only or Only Me) by passing followers_only or only_me (optional)
+	tags := "tags_example" // string | Activity tags to set, sent as form fields keyed by tag name with a boolean value, e.g. `tags[WithPet]=true` (true adds, false removes). Supported tags: WithPet, Recovery, Competition, ForACause, Commute. Any other tag is rejected. This cannot be combined with the legacy commute param in the same request. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ActivitiesAPI.CreateActivity(context.Background()).Name(name).SportType(sportType).StartDateLocal(startDateLocal).ElapsedTime(elapsedTime).Type_(type_).Description(description).Distance(distance).Trainer(trainer).Commute(commute).Execute()
+	resp, r, err := apiClient.ActivitiesAPI.CreateActivity(context.Background()).Name(name).SportType(sportType).StartDateLocal(startDateLocal).ElapsedTime(elapsedTime).Type_(type_).Description(description).Distance(distance).Trainer(trainer).Commute(commute).Visibility(visibility).Tags(tags).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ActivitiesAPI.CreateActivity``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -79,6 +81,8 @@ Name | Type | Description  | Notes
  **distance** | **float32** | In meters. | 
  **trainer** | **int32** | Set to 1 to mark as a trainer activity. | 
  **commute** | **int32** | Set to 1 to mark as commute. | 
+ **visibility** | **string** | Set the activity&#39;s visibility to a more restrictive visibility setting (Followers Only or Only Me) by passing followers_only or only_me | 
+ **tags** | **string** | Activity tags to set, sent as form fields keyed by tag name with a boolean value, e.g. &#x60;tags[WithPet]&#x3D;true&#x60; (true adds, false removes). Supported tags: WithPet, Recovery, Competition, ForACause, Commute. Any other tag is rejected. This cannot be combined with the legacy commute param in the same request. | 
 
 ### Return type
 

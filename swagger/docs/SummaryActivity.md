@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **int64** | The unique identifier of the activity | [optional] 
 **ExternalId** | Pointer to **string** | The identifier provided at upload time | [optional] 
+**IdStr** | Pointer to **string** | The unique identifier of the upload in string format | [optional] 
 **UploadId** | Pointer to **int64** | The identifier of the upload that resulted in this activity | [optional] 
 **Athlete** | Pointer to [**MetaAthlete**](MetaAthlete.md) |  | [optional] 
 **Name** | Pointer to **string** | The name of the activity | [optional] 
@@ -26,12 +27,13 @@ Name | Type | Description | Notes
 **KudosCount** | Pointer to **int32** | The number of kudos given for this activity | [optional] 
 **CommentCount** | Pointer to **int32** | The number of comments for this activity | [optional] 
 **AthleteCount** | Pointer to **int32** | The number of athletes for taking part in a group activity | [optional] 
-**PhotoCount** | Pointer to **int32** | The number of Instagram photos for this activity | [optional] 
-**TotalPhotoCount** | Pointer to **int32** | The number of Instagram and Strava photos for this activity | [optional] 
+**PhotoCount** | Pointer to **int32** | Deprecated, use total_photo_count | [optional] 
+**TotalPhotoCount** | Pointer to **int32** | The number of media items (photo &amp; video) attached to this activity | [optional] 
 **Map** | Pointer to [**PolylineMap**](PolylineMap.md) |  | [optional] 
 **DeviceName** | Pointer to **string** | The name of the device used to record the activity | [optional] 
 **Trainer** | Pointer to **bool** | Whether this activity was recorded on a training machine | [optional] 
 **Commute** | Pointer to **bool** | Whether this activity is a commute | [optional] 
+**Tags** | Pointer to **[]string** | The activity tags currently applied to this activity | [optional] 
 **Manual** | Pointer to **bool** | Whether this activity was created manually | [optional] 
 **Private** | Pointer to **bool** | Whether this activity is private | [optional] 
 **Flagged** | Pointer to **bool** | Whether this activity is flagged | [optional] 
@@ -116,6 +118,31 @@ SetExternalId sets ExternalId field to given value.
 `func (o *SummaryActivity) HasExternalId() bool`
 
 HasExternalId returns a boolean if a field has been set.
+
+### GetIdStr
+
+`func (o *SummaryActivity) GetIdStr() string`
+
+GetIdStr returns the IdStr field if non-nil, zero value otherwise.
+
+### GetIdStrOk
+
+`func (o *SummaryActivity) GetIdStrOk() (*string, bool)`
+
+GetIdStrOk returns a tuple with the IdStr field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIdStr
+
+`func (o *SummaryActivity) SetIdStr(v string)`
+
+SetIdStr sets IdStr field to given value.
+
+### HasIdStr
+
+`func (o *SummaryActivity) HasIdStr() bool`
+
+HasIdStr returns a boolean if a field has been set.
 
 ### GetUploadId
 
@@ -766,6 +793,31 @@ SetCommute sets Commute field to given value.
 `func (o *SummaryActivity) HasCommute() bool`
 
 HasCommute returns a boolean if a field has been set.
+
+### GetTags
+
+`func (o *SummaryActivity) GetTags() []string`
+
+GetTags returns the Tags field if non-nil, zero value otherwise.
+
+### GetTagsOk
+
+`func (o *SummaryActivity) GetTagsOk() (*[]string, bool)`
+
+GetTagsOk returns a tuple with the Tags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTags
+
+`func (o *SummaryActivity) SetTags(v []string)`
+
+SetTags sets Tags field to given value.
+
+### HasTags
+
+`func (o *SummaryActivity) HasTags() bool`
+
+HasTags returns a boolean if a field has been set.
 
 ### GetManual
 

@@ -22,6 +22,8 @@ var _ MappedNullable = &DetailedAthlete{}
 type DetailedAthlete struct {
 	// The unique identifier of the athlete
 	Id *int64 `json:"id,omitempty"`
+	// The unique identifier of the upload in string format
+	IdStr *string `json:"id_str,omitempty"`
 	// Resource state, indicates level of detail. Possible values: 1 -> \"meta\", 2 -> \"summary\", 3 -> \"detail\"
 	ResourceState *int32 `json:"resource_state,omitempty"`
 	// The athlete's first name.
@@ -113,6 +115,38 @@ func (o *DetailedAthlete) HasId() bool {
 // SetId gets a reference to the given int64 and assigns it to the Id field.
 func (o *DetailedAthlete) SetId(v int64) {
 	o.Id = &v
+}
+
+// GetIdStr returns the IdStr field value if set, zero value otherwise.
+func (o *DetailedAthlete) GetIdStr() string {
+	if o == nil || IsNil(o.IdStr) {
+		var ret string
+		return ret
+	}
+	return *o.IdStr
+}
+
+// GetIdStrOk returns a tuple with the IdStr field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DetailedAthlete) GetIdStrOk() (*string, bool) {
+	if o == nil || IsNil(o.IdStr) {
+		return nil, false
+	}
+	return o.IdStr, true
+}
+
+// HasIdStr returns a boolean if a field has been set.
+func (o *DetailedAthlete) HasIdStr() bool {
+	if o != nil && !IsNil(o.IdStr) {
+		return true
+	}
+
+	return false
+}
+
+// SetIdStr gets a reference to the given string and assigns it to the IdStr field.
+func (o *DetailedAthlete) SetIdStr(v string) {
+	o.IdStr = &v
 }
 
 // GetResourceState returns the ResourceState field value if set, zero value otherwise.
@@ -799,6 +833,9 @@ func (o DetailedAthlete) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.IdStr) {
+		toSerialize["id_str"] = o.IdStr
 	}
 	if !IsNil(o.ResourceState) {
 		toSerialize["resource_state"] = o.ResourceState

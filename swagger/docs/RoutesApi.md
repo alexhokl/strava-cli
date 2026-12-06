@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## GetRouteAsGPX
 
-> *os.File GetRouteAsGPX(ctx, id).Execute()
+> GetRouteAsGPX(ctx, id).Execute()
 
 Export Route GPX
 
@@ -36,13 +36,11 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RoutesAPI.GetRouteAsGPX(context.Background(), id).Execute()
+	r, err := apiClient.RoutesAPI.GetRouteAsGPX(context.Background(), id).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RoutesAPI.GetRouteAsGPX``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetRouteAsGPX`: *os.File
-	fmt.Fprintf(os.Stdout, "Response from `RoutesAPI.GetRouteAsGPX`: %v\n", resp)
 }
 ```
 
@@ -65,7 +63,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[***os.File**](*os.File.md)
+ (empty response body)
 
 ### Authorization
 
@@ -74,7 +72,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/gpx+xml
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -83,7 +81,7 @@ Name | Type | Description  | Notes
 
 ## GetRouteAsTCX
 
-> *os.File GetRouteAsTCX(ctx, id).Execute()
+> GetRouteAsTCX(ctx, id).Execute()
 
 Export Route TCX
 
@@ -106,13 +104,11 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RoutesAPI.GetRouteAsTCX(context.Background(), id).Execute()
+	r, err := apiClient.RoutesAPI.GetRouteAsTCX(context.Background(), id).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RoutesAPI.GetRouteAsTCX``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetRouteAsTCX`: *os.File
-	fmt.Fprintf(os.Stdout, "Response from `RoutesAPI.GetRouteAsTCX`: %v\n", resp)
 }
 ```
 
@@ -135,7 +131,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[***os.File**](*os.File.md)
+ (empty response body)
 
 ### Authorization
 
@@ -144,7 +140,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/tcx+xml
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
