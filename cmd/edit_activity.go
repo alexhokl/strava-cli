@@ -43,14 +43,18 @@ func runEditActivities(_ *cobra.Command, _ []string) error {
 	config := swagger.NewConfiguration()
 	client := swagger.NewAPIClient(config)
 
-	activity, _, err := client.ActivitiesAPI.GetActivityById(auth, editActivityOpts.id).
+	activity, resp, err := client.ActivitiesAPI.GetActivityById(auth, editActivityOpts.id).
 		IncludeAllEfforts(false).
 		Execute()
 	if err != nil {
 		return err
 	}
+	privateNote, err := readPrivateNote(resp)
+	if err != nil {
+		return err
+	}
 
-	p := tea.NewProgram(ui.NewEditorModel(activity.GetName(), activity.GetDescription()))
+	p := tea.NewProgram(ui.NewEditorModel(activity.GetName(), activity.GetDescription(), privateNote))
 	updatedModel, err := p.Run()
 	if err != nil {
 		return err
@@ -71,9 +75,14 @@ func runEditActivities(_ *cobra.Command, _ []string) error {
 	updatableActivity.SetSportType(activity.GetSportType())
 	updatableActivity.SetGearId(activity.GetGearId())
 
-	_, _, err = client.ActivitiesAPI.UpdateActivityById(auth, editActivityOpts.id).
-		Body(updatableActivity).
-		Execute()
+	err = updateActivityWithPrivateNote(
+		context.Background(),
+		config,
+		tokenSource,
+		editActivityOpts.id,
+		updatableActivity,
+		updatedEditorModel.PrivateNote(),
+	)
 	if err != nil {
 		return err
 	}

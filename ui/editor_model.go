@@ -13,6 +13,7 @@ import (
 type EditorModel struct {
 	nameInput        textinput.Model
 	descriptionInput textarea.Model
+	privateNoteInput textarea.Model
 	help             help.Model
 	hasUpdate        bool
 }
@@ -23,14 +24,16 @@ type EditorKeys struct {
 	SwitchInput key.Binding
 }
 
-func NewEditorModel(currentName string, currentDescription string) EditorModel {
+func NewEditorModel(currentName string, currentDescription string, currentPrivateNote string) EditorModel {
 	m := EditorModel{
 		nameInput:        textinput.New(),
 		descriptionInput: textarea.New(),
+		privateNoteInput: textarea.New(),
 		help:             help.New(),
 	}
 	m.nameInput.SetValue(currentName)
 	m.descriptionInput.SetValue(currentDescription)
+	m.privateNoteInput.SetValue(currentPrivateNote)
 	m.nameInput.Focus()
 	return m
 }
@@ -55,6 +58,10 @@ func (m EditorModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			}
 			if m.descriptionInput.Focused() {
 				m.descriptionInput.Blur()
+				return m, m.privateNoteInput.Focus()
+			}
+			if m.privateNoteInput.Focused() {
+				m.privateNoteInput.Blur()
 				return m, m.nameInput.Focus()
 			}
 			return m, m.nameInput.Focus()
@@ -67,9 +74,10 @@ func (m EditorModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 func (m EditorModel) View() string {
 	return fmt.Sprintf(
-		"Name\n%s\n\nDescription\n%s\n\n%s",
+		"Name\n%s\n\nDescription\n%s\n\nPrivate note\n%s\n\n%s",
 		m.nameInput.View(),
 		m.descriptionInput.View(),
+		m.privateNoteInput.View(),
 		m.help.View(editorKeys),
 	)
 }
@@ -82,14 +90,19 @@ func (m EditorModel) Description() string {
 	return m.descriptionInput.Value()
 }
 
+func (m EditorModel) PrivateNote() string {
+	return m.privateNoteInput.Value()
+}
+
 func (m EditorModel) HasUpdate() bool {
 	return m.hasUpdate
 }
 
 func (m *EditorModel) updateInputs(msg tea.Msg) tea.Cmd {
-	cmds := make([]tea.Cmd, 2)
+	cmds := make([]tea.Cmd, 3)
 	m.nameInput, cmds[0] = m.nameInput.Update(msg)
 	m.descriptionInput, cmds[1] = m.descriptionInput.Update(msg)
+	m.privateNoteInput, cmds[2] = m.privateNoteInput.Update(msg)
 	return tea.Batch(cmds...)
 }
 
