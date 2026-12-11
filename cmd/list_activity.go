@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/alexhokl/helper/authhelper"
+	"github.com/alexhokl/helper/inthelper"
 	"github.com/alexhokl/helper/jsonhelper"
 	"github.com/alexhokl/strava-cli/swagger"
 	"github.com/olekukonko/tablewriter"
@@ -128,12 +129,17 @@ func fetchActivities(client *swagger.APIClient, auth context.Context, limit int3
 
 		allActivities = append(allActivities, activities...)
 
+		count, err := inthelper.ToInt32(len(activities))
+		if err != nil {
+			return nil, fmt.Errorf("unexpected number of activities: %w", err)
+		}
+
 		// If we got fewer activities than requested, we've reached the end
-		if int32(len(activities)) < perPage {
+		if count < perPage {
 			break
 		}
 
-		remaining -= int32(len(activities))
+		remaining -= count
 		page++
 	}
 
