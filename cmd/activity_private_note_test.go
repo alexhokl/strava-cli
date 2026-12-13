@@ -3,6 +3,7 @@ package cmd
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -118,4 +119,64 @@ func TestFetchPrivateNotesError(t *testing.T) {
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "activity 9")
 	assert.Contains(t, err.Error(), "429")
+}
+
+type failingReader struct{}
+
+func (failingReader) Read([]byte) (int, error) { return 0, errors.New("connection reset") }
+
+func TestReadPrivateNoteEdgeCases(t *testing.T) {
+	tests := []struct {
+		name    string
+		resp    *http.Response
+		wantErr string
+	}{
+		{"nil response", nil, ""},
+		{"nil body", &http.Response{}, ""},
+		{"invalid json", &http.Response{Body: io.NopCloser(strings.NewReader(`{`))}, "failed to parse activity response"},
+		{"read failure", &http.Response{Body: io.NopCloser(failingReader{})}, "failed to read activity response"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := readPrivateNote(tt.resp)
+			assert.Equal(t, "", got)
+			if tt.wantErr == "" {
+				assert.NoError(t, err)
+				return
+			}
+			require.Error(t, err)
+			assert.Contains(t, err.Error(), tt.wantErr)
+		})
+	}
+}
+
+func TestUpdateActivityWithPrivateNoteRequestFailures(t *testing.T) {
+	tokenSource := oauth2.StaticTokenSource(&oauth2.Token{AccessToken: "token"})
+
+	t.Run("unknown server index", func(t *testing.T) {
+		config := swagger.NewConfiguration()
+		ctx := context.WithValue(context.Background(), swagger.ContextServerIndex, 5)
+		err := updateActivityWithPrivateNote(ctx, config, tokenSource, 1, swagger.UpdatableActivity{}, "")
+		require.Error(t, err)
+		assert.Contains(t, err.Error(), "failed to resolve API URL")
+	})
+
+	t.Run("invalid url", func(t *testing.T) {
+		config := swagger.NewConfiguration()
+		config.Servers = swagger.ServerConfigurations{{URL: "http://127.0.0.1:0/\x7f"}}
+		err := updateActivityWithPrivateNote(context.Background(), config, tokenSource, 1, swagger.UpdatableActivity{}, "")
+		require.Error(t, err)
+		assert.Contains(t, err.Error(), "failed to create activity update request")
+	})
+
+	t.Run("connection refused", func(t *testing.T) {
+		server := httptest.NewServer(http.NotFoundHandler())
+		serverURL := server.URL
+		server.Close()
+		config := swagger.NewConfiguration()
+		config.Servers = swagger.ServerConfigurations{{URL: serverURL}}
+		err := updateActivityWithPrivateNote(context.Background(), config, tokenSource, 1, swagger.UpdatableActivity{}, "")
+		require.Error(t, err)
+		assert.Contains(t, err.Error(), "failed to update activity")
+	})
 }

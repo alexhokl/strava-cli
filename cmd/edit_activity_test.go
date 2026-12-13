@@ -3,6 +3,7 @@ package cmd
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -227,6 +228,102 @@ func TestEditActivityChangesFromFlags(t *testing.T) {
 			assert.Equal(t, tt.wantName, changes.name)
 			assert.Equal(t, tt.wantDescription, changes.description)
 			assert.Equal(t, tt.wantPrivateNote, changes.privateNote)
+		})
+	}
+}
+
+// activityCommandHandler serves GET and PUT /api/v3/activities/42 for the
+// edit activity command.
+func activityCommandHandler(getStatus, putStatus int) func(http.ResponseWriter, *http.Request) {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/api/v3/activities/42" {
+			writeJSON(w, http.StatusNotFound, `{}`)
+			return
+		}
+		switch r.Method {
+		case http.MethodGet:
+			writeJSON(w, getStatus, `{"id":42,"name":"Ride","description":"Desc","private_note":"Note",`+
+				`"sport_type":"Ride","type":"Ride","gear_id":"b123","commute":true}`)
+		case http.MethodPut:
+			writeJSON(w, putStatus, `{}`)
+		default:
+			writeJSON(w, http.StatusMethodNotAllowed, `{}`)
+		}
+	}
+}
+
+func TestEditActivityCommand(t *testing.T) {
+	t.Run("updates given fields", func(t *testing.T) {
+		isolateEnvironment(t)
+		server := newFakeStrava(t, activityCommandHandler(http.StatusOK, http.StatusOK))
+
+		out, err := executeCommand(t, writeConfigFile(t, validTokenConfig),
+			"edit", "activity", "--id", "42", "--name", "Evening Ride", "--private-note", "")
+		require.NoError(t, err)
+		assert.Equal(t, "Updated completed.\n", out)
+
+		requests := server.recorded()
+		require.Len(t, requests, 2)
+		assert.Equal(t, http.MethodGet, requests[0].method)
+		assert.Equal(t, http.MethodPut, requests[1].method)
+		for _, r := range requests {
+			assert.Equal(t, "www.strava.com", r.host)
+			assert.Equal(t, "Bearer test-access", r.auth)
+		}
+		var body map[string]interface{}
+		require.NoError(t, json.Unmarshal([]byte(requests[1].body), &body))
+		assert.Equal(t, "Evening Ride", body["name"])
+		assert.Equal(t, "Desc", body["description"])
+		assert.Equal(t, "", body["private_note"])
+		assert.Equal(t, "b123", body["gear_id"])
+	})
+
+	t.Run("unchanged values", func(t *testing.T) {
+		isolateEnvironment(t)
+		server := newFakeStrava(t, activityCommandHandler(http.StatusOK, http.StatusOK))
+
+		out, err := executeCommand(t, writeConfigFile(t, validTokenConfig),
+			"edit", "activity", "--id", "42", "--description", "Desc")
+		require.NoError(t, err)
+		assert.Equal(t, "No update made\n", out)
+		require.Len(t, server.recorded(), 1)
+		assert.Equal(t, http.MethodGet, server.recorded()[0].method)
+	})
+
+	t.Run("get fails", func(t *testing.T) {
+		isolateEnvironment(t)
+		newFakeStrava(t, activityCommandHandler(http.StatusNotFound, http.StatusOK))
+
+		out, err := executeCommand(t, writeConfigFile(t, validTokenConfig),
+			"edit", "activity", "--id", "42", "--name", "New")
+		require.Error(t, err)
+		assert.Contains(t, err.Error(), "failed to get activity 42")
+		assert.Empty(t, out)
+	})
+
+	t.Run("id is required", func(t *testing.T) {
+		isolateEnvironment(t)
+		server := newFakeStrava(t, activityCommandHandler(http.StatusOK, http.StatusOK))
+
+		_, err := executeCommand(t, writeConfigFile(t, validTokenConfig), "edit", "activity", "--name", "New")
+		require.Error(t, err)
+		assert.Contains(t, err.Error(), "id")
+		assert.Empty(t, server.recorded())
+	})
+}
+
+func TestPrintEditResult(t *testing.T) {
+	tests := []struct {
+		updated bool
+		want    string
+	}{
+		{true, "Updated completed.\n"},
+		{false, "No update made\n"},
+	}
+	for _, tt := range tests {
+		t.Run(fmt.Sprint(tt.updated), func(t *testing.T) {
+			out := captureStdout(t, func() { printEditResult(tt.updated) })
+			assert.Equal(t, tt.want, out)
 		})
 	}
 }
