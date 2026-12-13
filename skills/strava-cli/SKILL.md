@@ -16,7 +16,7 @@ strava-cli list segment [--format table|json]                # starred segments;
 strava-cli list segment-effort --id <segment ID> [--format table|json]
 strava-cli describe profile
 strava-cli update profile -w <kg>
-strava-cli edit activity --id <activity ID>
+strava-cli edit activity --id <activity ID> [--name <text>] [--description <text>] [--private-note <text>]
 strava-cli login
 ```
 
@@ -32,6 +32,11 @@ strava-cli login
 - `describe profile`: first name, FTP and weight.
 - `update profile -w <kg>`: sets the weight; nothing else on the profile is
   changed.
+- `edit activity --id <ID>` with any of `--name`, `--description` or
+  `--private-note` updates the activity without interaction: only the fields
+  given are changed, and an empty value (`--description ""`) clears that
+  field. Prints `Updated completed.`, or `No update made` when the values
+  already match.
 - `--format json` on any `list` command prints the full API objects; use it
   to look up fields the table omits or to pipe into `jq`.
 - `--config <path>` overrides the configuration file (default
@@ -43,10 +48,12 @@ To find an activity ID for `edit activity`, run `list activity` (with
 
 ## Interactive commands
 
-`edit activity` and `login` are interactive, so an agent cannot complete
-them itself; ask the user to run them by typing `! <command>` in the prompt.
+`login` and `edit activity` without `--name`, `--description` or
+`--private-note` are interactive, so an agent cannot complete them itself;
+ask the user to run them by typing `! <command>` in the prompt. To edit an
+activity, an agent uses the flags instead.
 
-- `edit activity --id <ID>` opens a terminal editor with three fields:
+- `edit activity --id <ID>` (no field flags) opens a terminal editor with three fields:
   Name, Description and Private note, filled with the current values. Tab
   switches field, Ctrl+S saves, Esc or Ctrl+C cancels. Saving writes all
   three fields; an emptied field clears that value on Strava.

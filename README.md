@@ -45,6 +45,12 @@ Opens an editor for the name, description and private note of an activity.
 strava-cli edit activity --id 1234567890
 ```
 
+To update without the editor, pass the fields to change; the others are kept.
+
+```sh
+strava-cli edit activity --id 1234567890 --name "Morning ride" --private-note "legs tired"
+```
+
 ### Bash completion
 
 To Mac
