@@ -67,7 +67,6 @@ go test -bench=. -benchmem ./...
 ```bash
 # Run linter (golangci-lint)
 task lint
-golangci-lint run
 
 # Security scan
 task sec
